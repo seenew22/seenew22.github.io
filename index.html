@@ -240,104 +240,77 @@
   @media (max-width:640px){ .cat,.cm,.pr{grid-template-columns:1fr} .cat-nav{display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid #ececf0}.cat-nav .grp{display:none}.cat-nav button{width:auto} .cm-side{border-left:0;border-top:1px solid #ececf0} .cm-cards{grid-template-columns:1fr 1fr} .pr-form{border-right:0;border-bottom:1px solid #ececf0} }
 
   /* ============ 디자인 협업 작업 공간: 개념 목업 ============ */
-  .pkc-steps{list-style:none;margin:34px 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px}
-  .pkc-steps button{width:100%;height:100%;text-align:left;display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#c7d2e8;font-family:inherit;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
-  .pkc-steps button:hover{background:rgba(255,255,255,.1)}
-  .pkc-steps button[aria-pressed="true"]{background:#fff;color:#1d1d1f;border-color:#fff}
-  .pkc-steps .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(125,184,255,.2);color:#7db8ff;font-size:12px;font-weight:800}
-  .pkc-steps button[aria-pressed="true"] .n{background:#0066cc;color:#fff}
-  .pkc-steps b{font-size:16px;font-weight:800;letter-spacing:-.01em}
-  .pkc-steps span:not(.n){font-size:13px;line-height:1.5;word-break:keep-all}
-  .pkc-steps em{font-style:normal;align-self:flex-start;margin-top:4px;font-size:11.5px;font-weight:700;color:#7db8ff;border:1px solid rgba(125,184,255,.45);border-radius:980px;padding:2px 9px}
-  .pkc-steps button[aria-pressed="true"] em{color:#0066cc;border-color:rgba(0,102,204,.35)}
-  .pkc-steps .core button{border-color:rgba(125,184,255,.45)}
-  @media (max-width:760px){ .pkc-steps{grid-template-columns:1fr} }
-  .pkc{--pk-line:#e8e8ed;--pk-soft:#f5f5f7;--pk-blue:#0066cc;--pk-sub:#6e6e73;padding:20px;min-height:380px;background:#fbfbfd}
+  .pkc-result{margin:22px 0 0;max-width:820px;font-size:clamp(18px,2.4vw,22px);font-weight:700;line-height:1.55;color:#fff;letter-spacing:-.01em;word-break:keep-all}
+  .featured .pkc-result + .thesis{margin-top:14px}
+  .pkc-grid{margin-top:34px;grid-template-columns:1.6fr .4fr}
+  @media (max-width:1060px){ .pkc-grid{grid-template-columns:1fr} }
+  .pkc{--pk-line:#e8e8ed;--pk-blue:#0066cc;--pk-sub:#6e6e73;padding:18px;background:#fbfbfd}
   .pkc-h{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--pk-sub)}
-  .pkc-note{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:var(--pk-sub);word-break:keep-all}
-  .pkc-note.pad{margin:14px 4px 0}
-  .pkc .bar{display:block;height:9px;border-radius:5px;background:#d2d2d7}
-  .pkc .w40{width:40%}.pkc .w50{width:50%}.pkc .w60{width:60%}.pkc .w70{width:70%}
-  .pkc .pill{display:block;width:56px;height:20px;border-radius:980px;background:#e8f0fb}
-  .pkc .num{display:block;width:44%;height:18px;margin-top:10px;border-radius:5px;background:#c7d7ef}
-  .pkc .row{display:block;height:9px;border-radius:5px;background:#e8e8ed;margin:9px 0}
-  .pkc .box{display:block;height:34px;border-radius:8px;background:#eef3fb;margin:8px 0}
-  /* 1단계 */
-  .pkc1{display:grid;grid-template-columns:190px 1fr;gap:18px}
+  .pkc-h.sp{margin-top:14px}
+  .pkc-note{margin:4px 0 0;font-size:12px;line-height:1.6;color:var(--pk-sub);word-break:keep-all}
+  .pkc-ws{display:grid;grid-template-columns:150px minmax(0,1fr) 200px;gap:14px;min-width:760px}
   .pkc-tray{display:flex;flex-direction:column;gap:6px}
-  .pkc-tray button{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:1px solid var(--pk-line);background:#fff;font-family:inherit;font-weight:600;font-size:13px;line-height:1.3;color:#1d1d1f;text-align:left;cursor:pointer}
-  .pkc-tray button[aria-pressed="true"]{border-color:var(--pk-blue);box-shadow:0 0 0 3px rgba(0,102,204,.12)}
-  .pkc .ic{width:22px;height:16px;border-radius:4px;background:#e8e8ed;position:relative;flex:none}
+  .pkc-tray>button{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;border:1px solid var(--pk-line);background:#fff;font-family:inherit;font-weight:600;font-size:12.5px;line-height:1.3;color:#1d1d1f;text-align:left;cursor:pointer}
+  .pkc-tray>button[aria-pressed="true"]{border-color:var(--pk-blue);box-shadow:0 0 0 3px rgba(0,102,204,.12)}
+  .pkc .ic{width:20px;height:15px;border-radius:4px;background:#e8e8ed;flex:none}
   .pkc .ic.hd{background:linear-gradient(#c7d7ef 0 6px,#e8e8ed 6px)}
   .pkc .ic.card{background:#fff;border:2px solid #c7d7ef}
   .pkc .ic.tbl{background:repeating-linear-gradient(#e8e8ed 0 3px,#fff 3px 5px)}
   .pkc .ic.btn{height:10px;border-radius:5px;background:var(--pk-blue)}
-  .pkc-canvas{background:#ececf0;border-radius:14px;padding:16px;position:relative}
-  .pkc-frame{position:relative;background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:10px}
-  .pkc-blk{border-radius:8px;padding:8px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .25s,background .25s}
+  .pkc-seg{display:flex;gap:2px;padding:3px;border-radius:14px;background:#ececf0}
+  .pkc-seg.col{flex-direction:column}
+  .pkc-seg button{border:0;background:none;border-radius:10px;padding:7px 10px;font-family:inherit;font-weight:600;font-size:12.5px;line-height:1.2;color:var(--pk-sub);cursor:pointer;text-align:left}
+  .pkc-seg button[aria-pressed="true"]{background:#fff;color:#1d1d1f;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+  .pkc-canvas{background:#ececf0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .pkc-prev{position:relative;background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .pkc-blk{border-radius:8px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .25s,background .25s}
   .pkc-blk.on{outline-color:var(--pk-blue);background:rgba(0,102,204,.05)}
-  .pkc-blk.hd{display:flex;justify-content:space-between;align-items:center}
-  .pkc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .pkc-blk.card{border:1px solid var(--pk-line)}
-  .pkc-blk.tbl{border:1px solid var(--pk-line);padding:4px 10px}
-  .pkc-foot{display:flex;justify-content:flex-end}
-  .pkc-blk.btn{display:block;width:84px;height:28px;border-radius:980px;background:var(--pk-blue);padding:0}
-  .pkc-insp{margin-top:12px;background:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:#3a3a3c;display:flex;flex-direction:column;gap:2px}
-  .pkc-insp b{font-size:13px;color:#1d1d1f}
-  /* 2단계 */
-  .pkc-sub{display:inline-flex;gap:4px;padding:3px;border-radius:980px;background:#ececf0;margin-bottom:14px}
-  .pkc-sub button,.pkc-seg button{border:0;background:none;border-radius:980px;padding:6px 14px;font-family:inherit;font-weight:600;font-size:12.5px;line-height:1;color:var(--pk-sub);cursor:pointer}
-  .pkc-sub button[aria-pressed="true"],.pkc-seg button[aria-pressed="true"]{background:#fff;color:#1d1d1f;box-shadow:0 1px 2px rgba(0,0,0,.1)}
-  .pkc2{display:grid;grid-template-columns:1fr 230px;gap:16px}
-  .pkc-area{position:absolute;left:8px;right:8px;top:58px;height:88px;border:2px dashed #f5a524;border-radius:10px;background:rgba(245,165,36,.08);pointer-events:none}
-  .pkc-area i{position:absolute;top:-12px;right:-12px;width:24px;height:24px;border-radius:50% 50% 50% 4px;background:#f5a524;color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center}
-  .pkc-thread{display:flex;flex-direction:column;gap:8px}
-  .pkc-msg{background:#fff;border:1px solid var(--pk-line);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55}
-  .pkc-msg b{display:block;font-size:12px;color:var(--pk-blue);margin-bottom:2px}
-  .pkc-msg.re{margin-left:16px}
-  .pkc-msg p{margin:0}
-  .pkc-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:center}
-  .pkc-scr{position:relative;text-align:center}
-  .pkc-scr .th{background:#fff;border:1px solid var(--pk-line);border-radius:10px;padding:10px;height:110px;display:flex;flex-direction:column;gap:2px;justify-content:center}
-  .pkc-scr.on .th{border-color:var(--pk-blue);box-shadow:0 0 0 3px rgba(0,102,204,.12)}
-  .pkc-scr b{display:block;margin-top:8px;font-size:12.5px}
-  .pkc-scr .ok{font-size:22px;color:#1a8f4a;font-weight:800}
-  .pkc-scr .cnt{position:absolute;top:-9px;right:-6px;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#f5a524;border-radius:980px;padding:2px 8px}
-  .pkc-arw{color:#a1a1a6;font-size:16px}
-  /* 3단계 */
-  .pkc3{display:grid;grid-template-columns:200px 1fr;gap:18px}
-  .pkc-ctl{display:flex;flex-direction:column;gap:6px}
-  .pkc-ctl .pkc-h{margin-top:8px}
-  .pkc-ctl .pkc-h:first-child{margin-top:0}
-  .pkc-chips,.pkc-who{display:flex;flex-wrap:wrap;gap:6px}
-  .pkc-chips span{font-size:12px;font-weight:600;background:#fff;border:1px solid var(--pk-line);border-radius:8px;padding:4px 8px}
-  .pkc-seg{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:14px;background:#ececf0}
-  .pkc-seg button{flex:1;padding:7px 8px}
-  .pkc-who{margin-top:10px}
-  .pkc-who .pkc-h{width:100%;margin:0}
-  .pkc-who span{font-size:12px;font-weight:600;color:var(--pk-blue);background:#e8f0fb;border-radius:980px;padding:3px 10px}
-  .pkc-prev{background:#fff;border:1px solid var(--pk-line);border-radius:14px;padding:16px;min-width:0}
-  .pkc-ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+  .pkc-ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding:2px}
   .pkc-ph b{font-size:15px}
   .pkc-new{font-size:11.5px;font-weight:700;color:#b25e00;background:#fff3e0;border-radius:980px;padding:3px 10px}
-  .pkc-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .pkc-sum{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+  .pkc-prev.next .pkc-sum{grid-template-columns:repeat(3,1fr)}
   .pkc-sum div{border:1px solid var(--pk-line);border-radius:10px;padding:10px 12px}
   .pkc-sum span{display:block;font-size:12px;color:var(--pk-sub)}
   .pkc-sum b{display:block;margin-top:4px;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+  .pkc-tblw{padding:2px}
   .pkc-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
   .pkc-tbl th{text-align:left;font-weight:600;color:var(--pk-sub);padding:7px 8px;border-bottom:1px solid var(--pk-line)}
-  .pkc-tbl td{padding:8px;border-bottom:1px solid #f2f2f4;white-space:nowrap}
-  .pkc-tbl .st{font-size:11.5px;font-weight:700;border-radius:980px;padding:2px 8px;background:#e8f0fb;color:var(--pk-blue)}
+  .pkc-tbl td{padding:8px;border-bottom:1px solid #f2f2f4}
+  .pkc-tbl .st{font-size:11.5px;font-weight:700;border-radius:980px;padding:2px 8px;background:#e8f0fb;color:var(--pk-blue);white-space:nowrap}
   .pkc-tbl .st.done{background:#e7f6ec;color:#1a8f4a}
-  .pkc-empty{display:none;margin-top:10px;padding:22px;border:1px dashed #d2d2d7;border-radius:10px;text-align:center;font-size:12.5px;color:var(--pk-sub)}
+  .pkc-empty{display:none;margin-top:8px;padding:20px;border:1px dashed #d2d2d7;border-radius:10px;text-align:center;font-size:12.5px;color:var(--pk-sub)}
   .pkc-prev.empty .pkc-empty{display:block}
   .pkc-prev.empty .pkc-tbl tbody{display:none}
+  .pkc-foot{display:flex;justify-content:flex-end;margin-top:12px}
+  .pkc-btn{display:inline-block;padding:7px 16px;border-radius:980px;background:var(--pk-blue);color:#fff;font-size:12.5px;font-weight:700}
   .pkc-prev [data-pk3-next]{display:none}
   .pkc-prev.next [data-pk3-next]{display:revert}
   .pkc-prev.next .nx{background:rgba(245,165,36,.1);outline:2px dashed #f5a524;outline-offset:-2px}
-  .pkc-prev.next .pkc-sum{grid-template-columns:repeat(3,1fr)}
-  .pkc-prev:not(.next) .pkc-sum{grid-template-columns:repeat(2,1fr)}
-  @media (max-width:640px){ .pkc1,.pkc2,.pkc3{grid-template-columns:1fr} .pkc-flow{grid-template-columns:1fr 1fr} .pkc-arw{display:none} }
+  .pkc-area{position:absolute;left:8px;right:8px;top:48px;height:74px;border:2px dashed #f5a524;border-radius:10px;background:rgba(245,165,36,.06);cursor:pointer;padding:0;font-family:inherit}
+  .pkc-area i{position:absolute;top:-12px;right:-12px;width:24px;height:24px;border-radius:50% 50% 50% 4px;background:#f5a524;color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center}
+  .pkc-area.on{background:rgba(245,165,36,.16)}
+  .pkc-ask{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 8px 8px 12px;margin:0}
+  .pkc-ask .who{flex:none;font-size:11.5px;font-weight:700;color:var(--pk-blue);background:#e8f0fb;border-radius:980px;padding:3px 9px}
+  .pkc-ask .txt{flex:1;min-width:0;font-size:12.5px;color:#3a3a3c;word-break:keep-all}
+  .pkc-ask button{flex:none;border:0;border-radius:980px;background:#1d1d1f;color:#fff;font-family:inherit;font-weight:700;font-size:12px;padding:7px 14px;cursor:pointer}
+  .pkc-ask button:disabled{background:#a1a1a6;cursor:default}
+  .pkc-thread{display:flex;flex-direction:column;gap:8px}
+  .pkc-msg{background:#fff;border:1px solid var(--pk-line);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;transition:border-color .25s,box-shadow .25s}
+  .pkc-msg.on{border-color:#f5a524;box-shadow:0 0 0 3px rgba(245,165,36,.18)}
+  .pkc-msg .pin{float:right;width:20px;height:20px;border-radius:50% 50% 50% 4px;background:#f5a524;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+  .pkc-msg b{display:block;font-size:12px;color:var(--pk-blue);margin-bottom:2px}
+  .pkc-msg.re{margin-left:14px}
+  .pkc-msg p{margin:0;word-break:keep-all}
+  .pkc-time{margin-top:30px}
+  .pkc-time h4{margin:0 0 12px;font-size:15px;font-weight:800;color:#7db8ff}
+  .pkc-time ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:pkt}
+  .pkc-time li{position:relative;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);counter-increment:pkt}
+  .pkc-time li::before{content:counter(pkt);position:absolute;top:-11px;left:0;width:22px;height:22px;border-radius:50%;background:#22396b;border:1px solid #7db8ff;color:#7db8ff;font-size:11px;font-weight:800;display:grid;place-items:center}
+  .pkc-time b{display:block;font-size:15px;color:#fff;margin-bottom:4px}
+  .pkc-time span{display:block;font-size:14px;line-height:1.7;color:#c7d2e8;word-break:keep-all}
+  @media (max-width:760px){ .pkc-time ol{grid-template-columns:1fr;gap:24px} }
+  @media (max-width:640px){ .pkc-ws{grid-template-columns:1fr;min-width:0} .pkc-seg.col{flex-direction:row;flex-wrap:wrap} }
   /* ============ projects 공통 ============ */
   .project{background:var(--bg-elev);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(26px,4.5vw,46px);margin-bottom:28px}
   .proj-head{max-width:820px;margin-bottom:24px}
@@ -1293,21 +1266,14 @@
     <div class="featured reveal">
       <p class="kicker">가장 소개하고 싶은 작업 · 큐빅 (2026.02–현재)</p>
       <h2 id="pkg-title">frontend_packages —<br />디자이너와 FE가<br />같은 화면을 보고 이야기하게</h2>
+      <p class="pkc-result">결과적으로 디자이너는 피그마를 쓰지 않고, Claude를 기반으로 이 프로젝트 안에서 바로 디자인 작업을 하게 됐습니다.</p>
       <p class="thesis">
-        디자이너의 작업 공수가 너무 크다는 문제에서 시작했습니다. 처음에는 제품 화면과 디자인 시스템을
-        <strong>피그마 없이 가져와 피그마처럼 작업할 수 있게</strong> 하는 것이 중요했고, 다음에는 피그마에서 쓰던 기능을 옮겼습니다.
-        그 뒤로는 <strong>디자인 시스템 컴포넌트로 조합하고 목데이터를 입힌 마크업 화면</strong>을 두어,
-        기획자와 관련 구성원이 실제 화면과 앞으로 바뀔 내용을 직접 확인하는 방향으로 넓혔습니다.
-        회사 내부 도구라 실제 화면과 코드는 싣지 않고, 아래에는 개념만 설명하는 컨셉 목업을 두었습니다.
+        디자인 시스템 컴포넌트, 그 컴포넌트로 조합해 목데이터를 입힌 화면, 화면 위에 남기는 코멘트가 <strong>하나의 작업 공간</strong>에 있습니다.
+        디자이너는 이 안에서 화면을 만들고 고치고, 기획자와 관련 구성원은 같은 화면에서 실제 모습과 바뀔 내용을 확인합니다.
+        회사 내부 도구라 실제 화면과 코드는 싣지 않고, 아래에는 개념을 설명하는 컨셉 목업을 두었습니다.
       </p>
 
-      <ol class="pkc-steps" aria-label="작업이 발전한 세 단계">
-        <li><button type="button" data-tab="pk" data-target="s1" aria-pressed="false"><span class="n">1</span><b>출발점</b><span>피그마 없이 화면과 디자인 시스템 가져오기</span></button></li>
-        <li><button type="button" data-tab="pk" data-target="s2" aria-pressed="false"><span class="n">2</span><b>피그마 기능 옮기기</b><span>영역 코멘트와 화면 흐름</span></button></li>
-        <li class="core"><button type="button" data-tab="pk" data-target="s3" aria-pressed="true"><span class="n">3</span><b>누구나 실제 화면을 확인</b><span>컴포넌트 조합과 목데이터로 만든 마크업 화면</span><em>가장 의미 있던 단계</em></button></li>
-      </ol>
-
-      <div class="pk-grid">
+      <div class="pk-grid pkc-grid">
         <div class="mock" aria-label="디자인 협업 작업 공간 컨셉 목업">
           <div class="mock-bar">
             <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
@@ -1315,130 +1281,76 @@
             <span class="mock-tag">개념을 설명하는 컨셉 목업</span>
           </div>
           <div class="mock-scroll">
-<!-- 1단계: 피그마 없이 가져오기 -->
-          <div class="mock-panel pkc" data-panel="pk-s1">
-            <div class="pkc1">
-              <div class="pkc-tray">
-                <p class="pkc-h">디자인 시스템에서 가져온 컴포넌트</p>
-                <button type="button" data-pk1="hd" aria-pressed="true"><i class="ic hd"></i>머리글</button>
-                <button type="button" data-pk1="card" aria-pressed="false"><i class="ic card"></i>요약 카드</button>
-                <button type="button" data-pk1="tbl" aria-pressed="false"><i class="ic tbl"></i>목록 표</button>
-                <button type="button" data-pk1="btn" aria-pressed="false"><i class="ic btn"></i>버튼</button>
-                <p class="pkc-note">제품 코드에 있는 화면과 컴포넌트를 그대로 불러옵니다. 피그마에 다시 그리지 않습니다.</p>
-              </div>
-              <div class="pkc-canvas">
-                <div class="pkc-frame">
-                  <div class="pkc-blk hd on" data-pk1b="hd"><span class="bar w40"></span><span class="pill"></span></div>
-                  <div class="pkc-cards">
-                    <div class="pkc-blk card" data-pk1b="card"><span class="bar w60"></span><span class="num"></span></div>
-                    <div class="pkc-blk card" data-pk1b="card"><span class="bar w50"></span><span class="num"></span></div>
-                    <div class="pkc-blk card" data-pk1b="card"><span class="bar w70"></span><span class="num"></span></div>
+            <div class="pkc">
+              <div class="pkc-ws">
+                <div class="pkc-tray">
+                  <p class="pkc-h">디자인 시스템 컴포넌트</p>
+                  <button type="button" data-pk1="hd" aria-pressed="false"><i class="ic hd"></i>머리글</button>
+                  <button type="button" data-pk1="card" aria-pressed="false"><i class="ic card"></i>요약 카드</button>
+                  <button type="button" data-pk1="tbl" aria-pressed="false"><i class="ic tbl"></i>목록 표</button>
+                  <button type="button" data-pk1="btn" aria-pressed="false"><i class="ic btn"></i>버튼</button>
+                  <p class="pkc-h sp">입힐 목데이터</p>
+                  <div class="pkc-seg col" role="group" aria-label="목데이터 고르기">
+                    <button type="button" data-pk3-data="base" aria-pressed="true">기본</button>
+                    <button type="button" data-pk3-data="many" aria-pressed="false">데이터 많음</button>
+                    <button type="button" data-pk3-data="empty" aria-pressed="false">빈 상태</button>
                   </div>
-                  <div class="pkc-blk tbl" data-pk1b="tbl"><span class="row"></span><span class="row"></span><span class="row"></span><span class="row"></span></div>
-                  <div class="pkc-foot"><span class="pkc-blk btn" data-pk1b="btn"></span></div>
                 </div>
-                <div class="pkc-insp" aria-live="polite"><b data-pk1-name>머리글</b><span data-pk1-desc>화면 맨 위 제목 영역입니다. 크기와 간격은 디자인 시스템 값을 따릅니다.</span></div>
-              </div>
-            </div>
-          </div>
-<!-- 2단계: 피그마 기능 옮기기 -->
-          <div class="mock-panel pkc" data-panel="pk-s2">
-            <div class="pkc-sub" role="group" aria-label="옮긴 기능 고르기">
-              <button type="button" data-tab="pkt" data-target="cm" aria-pressed="true">영역 코멘트</button>
-              <button type="button" data-tab="pkt" data-target="fl" aria-pressed="false">화면 흐름</button>
-            </div>
-            <div class="mock-panel show" data-panel="pkt-cm">
-              <div class="pkc2">
+
                 <div class="pkc-canvas">
-                  <div class="pkc-frame">
-                    <div class="pkc-blk hd"><span class="bar w40"></span><span class="pill"></span></div>
-                    <div class="pkc-cards">
-                      <div class="pkc-blk card"><span class="bar w60"></span><span class="num"></span></div>
-                      <div class="pkc-blk card"><span class="bar w50"></span><span class="num"></span></div>
-                      <div class="pkc-blk card"><span class="bar w70"></span><span class="num"></span></div>
+                  <div class="pkc-prev" data-pk3-prev>
+                    <div class="pkc-ph pkc-blk" data-pk1b="hd">
+                      <b>예시 서비스 · 주문 목록</b>
+                      <span class="pkc-new" data-pk3-next>방금 바뀐 부분</span>
                     </div>
-                    <div class="pkc-blk tbl"><span class="row"></span><span class="row"></span><span class="row"></span></div>
-                    <span class="pkc-area" aria-hidden="true"><i>1</i></span>
+                    <div class="pkc-sum">
+                      <div class="pkc-blk" data-pk1b="card"><span>오늘 주문</span><b data-pk3-n="0">24</b></div>
+                      <div class="pkc-blk" data-pk1b="card"><span>처리 대기</span><b data-pk3-n="1">5</b></div>
+                      <div class="pkc-blk nx" data-pk1b="card" data-pk3-next><span>취소 요청</span><b data-pk3-n="2">2</b></div>
+                    </div>
+                    <div class="pkc-blk pkc-tblw" data-pk1b="tbl">
+                      <table class="pkc-tbl">
+                        <thead><tr><th>주문</th><th>상품</th><th>상태</th></tr></thead>
+                        <tbody data-pk3-rows></tbody>
+                      </table>
+                      <div class="pkc-empty" data-pk3-empty>아직 주문이 없어요. 빈 화면의 안내 문구도 미리 확인합니다.</div>
+                    </div>
+                    <div class="pkc-foot"><span class="pkc-blk pkc-btn" data-pk1b="btn">새 주문</span></div>
+                    <button type="button" class="pkc-area" data-pk-area aria-label="영역 코멘트 1 보기"><i>1</i></button>
                   </div>
+                  <form class="pkc-ask" data-pk-ask>
+                    <span class="who">디자이너 → Claude</span>
+                    <span class="txt">요약 카드 옆에 취소 요청 카드를 하나 더 넣어 줘</span>
+                    <button type="submit" data-pk-ask-btn>요청</button>
+                  </form>
                 </div>
+
                 <div class="pkc-thread">
-                  <div class="pkc-msg"><b>디자이너</b><p>이 카드 세 개 사이 간격을 시안보다 조금 넓혀 주세요.</p></div>
-                  <div class="pkc-msg re"><b>FE</b><p>네, 넓혀서 다시 올릴게요.</p></div>
-                  <p class="pkc-note">화면의 한 영역을 잡아 그 자리에서 이야기합니다. 어느 화면의 어디인지 다시 묻지 않아도 됩니다.</p>
+                  <p class="pkc-h">영역 코멘트</p>
+                  <div class="pkc-msg" data-pk-cm><span class="pin">1</span><b>기획자</b><p>카드 사이 간격이 좁아 보여요. 실제 데이터가 많을 때도 확인하고 싶어요.</p></div>
+                  <div class="pkc-msg re"><b>디자이너</b><p>간격을 넓혔고, 목데이터를 ‘데이터 많음’으로 바꿔 보시면 돼요.</p></div>
+                  <p class="pkc-note">같은 화면을 보며 그 자리에서 이야기합니다.</p>
                 </div>
               </div>
             </div>
-            <div class="mock-panel" data-panel="pkt-fl">
-              <div class="pkc-flow">
-                <div class="pkc-scr"><div class="th"><span class="bar w60"></span><span class="row"></span><span class="row"></span><span class="row"></span></div><b>목록</b></div>
-                <span class="pkc-arw" aria-hidden="true">→</span>
-                <div class="pkc-scr on"><div class="th"><span class="bar w40"></span><span class="box"></span><span class="row"></span></div><b>상세</b><i class="cnt">코멘트 2</i></div>
-                <span class="pkc-arw" aria-hidden="true">→</span>
-                <div class="pkc-scr"><div class="th"><span class="bar w50"></span><span class="row"></span><span class="pill"></span></div><b>입력</b></div>
-                <span class="pkc-arw" aria-hidden="true">→</span>
-                <div class="pkc-scr"><div class="th"><span class="ok">✓</span><span class="bar w60"></span></div><b>완료</b></div>
-              </div>
-              <p class="pkc-note pad">화면들이 어떤 순서로 이어지는지 한 화면에서 봅니다. 각 화면에 남은 코멘트도 같이 보입니다.</p>
-            </div>
-          </div>
-<!-- 3단계: 누구나 실제 화면을 확인 -->
-          <div class="mock-panel show pkc" data-panel="pk-s3">
-            <div class="pkc3">
-              <div class="pkc-ctl">
-                <p class="pkc-h">조합한 컴포넌트</p>
-                <div class="pkc-chips"><span>머리글</span><span>요약 카드</span><span>목록 표</span><span>버튼</span></div>
-                <p class="pkc-h">입힐 목데이터</p>
-                <div class="pkc-seg" role="group" aria-label="목데이터 고르기">
-                  <button type="button" data-pk3-data="base" aria-pressed="true">기본</button>
-                  <button type="button" data-pk3-data="many" aria-pressed="false">데이터 많음</button>
-                  <button type="button" data-pk3-data="empty" aria-pressed="false">빈 상태</button>
-                </div>
-                <p class="pkc-h">보기</p>
-                <div class="pkc-seg" role="group" aria-label="보는 버전 고르기">
-                  <button type="button" data-pk3-ver="now" aria-pressed="true">지금 화면</button>
-                  <button type="button" data-pk3-ver="next" aria-pressed="false">업데이트 예정</button>
-                </div>
-                <div class="pkc-who"><p class="pkc-h">함께 보는 사람</p><span>기획자</span><span>디자이너</span><span>FE</span><span>QA</span></div>
-              </div>
-              <div class="pkc-prev" data-pk3-prev>
-                <div class="pkc-ph">
-                  <b>예시 서비스 · 주문 목록</b>
-                  <span class="pkc-new" data-pk3-next>업데이트 예정</span>
-                </div>
-                <div class="pkc-sum">
-                  <div><span>오늘 주문</span><b data-pk3-n="0">24</b></div>
-                  <div><span>처리 대기</span><b data-pk3-n="1">5</b></div>
-                  <div class="nx" data-pk3-next><span>취소 요청</span><b data-pk3-n="2">2</b></div>
-                </div>
-                <table class="pkc-tbl">
-                  <thead><tr><th>주문</th><th>상품</th><th>상태</th><th class="nx" data-pk3-next>배송 예정일</th></tr></thead>
-                  <tbody data-pk3-rows></tbody>
-                </table>
-                <div class="pkc-empty" data-pk3-empty>아직 주문이 없어요. 빈 화면의 안내 문구와 버튼도 미리 확인합니다.</div>
-              </div>
-            </div>
-          </div>
           </div>
         </div>
 
         <div class="pk-side">
-          <div class="mock-panel" data-panel="pk-s1">
-            <h3>출발점: 피그마 없이 가져오기</h3>
-            <p>디자이너의 작업 공수가 너무 크다는 문제에서 시작했습니다. 그래서 처음에는 <b>제품 화면과 디자인 시스템을 피그마 없이 가져와, 피그마처럼 작업할 수 있게</b> 하는 것이 중요했습니다.</p>
-            <p class="mock-cap">왼쪽 컴포넌트를 누르면 화면에서 그 자리가 표시됩니다. 개념을 설명하는 컨셉 목업이라 실제 도구의 화면이나 문구와 다릅니다.</p>
-          </div>
-          <div class="mock-panel" data-panel="pk-s2">
-            <h3>피그마에서 쓰던 기능 옮기기</h3>
-            <p>다음으로 피그마에서 쓰던 기능을 옮겼습니다. <b>화면의 한 영역을 잡아 코멘트로 이야기하는 기능</b>과, <b>화면이 어떤 순서로 이어지는지 보여 주는 화면</b>입니다.</p>
-            <p class="mock-cap">위쪽 버튼으로 두 기능을 바꿔 볼 수 있습니다. 개념을 설명하는 컨셉 목업이라 실제 도구의 화면이나 문구와 다릅니다.</p>
-          </div>
-          <div class="mock-panel show" data-panel="pk-s3">
-            <h3>그 이상: 누구나 실제 화면을 확인하는 곳</h3>
-            <p>그 뒤에는 사용성과 편의를 위해 무엇을 더할지 고민했습니다. 디자인 시스템 컴포넌트로 조합하고 목데이터를 입힌 마크업 화면을 두어, <b>기획자와 관련 구성원이 실제 화면과 업데이트될 내용을 직접 확인</b>할 수 있게 했습니다.</p>
-            <p>스스로 가장 인상 깊고 의미 있었던 단계입니다.</p>
-            <p class="mock-cap">목데이터와 보기를 바꿔 볼 수 있습니다. 개념을 설명하는 컨셉 목업이고, 화면 안의 데이터는 모두 예시입니다.</p>
-          </div>
+          <h3>한 작업 공간 안에서</h3>
+          <p><b>컴포넌트</b>는 제품이 쓰는 디자인 시스템에서 그대로 가져옵니다. 디자이너는 Claude와 함께 컴포넌트를 조합해 화면을 만들고, 목데이터를 바꿔 가며 여러 상태를 확인합니다.</p>
+          <p><b>코멘트</b>는 화면의 한 영역을 잡아 남깁니다. 기획자와 다른 구성원도 같은 화면을 보고 실제 모습과 업데이트될 내용을 확인합니다.</p>
+          <p class="mock-cap">왼쪽 컴포넌트, 목데이터, 아래 요청 버튼, 화면 위 1번 코멘트를 눌러 볼 수 있습니다. 개념을 설명하는 컨셉 목업이라 실제 도구의 화면이나 문구와 다르고, 데이터는 모두 예시입니다.</p>
         </div>
+      </div>
+
+      <div class="pkc-time">
+        <h4>어떻게 여기까지 왔나</h4>
+        <ol>
+          <li><b>출발점</b><span>디자이너의 작업 공수가 너무 크다는 문제에서 시작했습니다. 처음에는 제품 화면과 디자인 시스템을 피그마 없이 가져와 피그마처럼 작업할 수 있게 하는 것이 중요했습니다.</span></li>
+          <li><b>피그마 기능 옮기기</b><span>피그마에서 쓰던 영역 코멘트와 화면 흐름을 보여 주는 화면을 넣었습니다.</span></li>
+          <li><b>함께 확인하는 화면</b><span>디자인 시스템 컴포넌트로 조합하고 목데이터를 입힌 마크업 화면으로, 기획자와 관련 구성원이 실제 화면과 업데이트될 내용을 확인하게 했습니다.</span></li>
+        </ol>
       </div>
 
       <div class="pk-notes">
@@ -2814,64 +2726,66 @@
     pin.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pick(); } });
   });
 
-  /* 디자인 협업 작업 공간 개념 목업: 1단계 컴포넌트 → 화면 자리 표시 */
-  var pk1Info = {
-    hd: ["머리글", "화면 맨 위 제목 영역입니다. 크기와 간격은 디자인 시스템 값을 따릅니다."],
-    card: ["요약 카드", "같은 컴포넌트를 세 번 썼습니다. 하나를 고치면 셋이 함께 바뀝니다."],
-    tbl: ["목록 표", "제품에서 쓰는 표 컴포넌트를 그대로 불러온 자리입니다."],
-    btn: ["버튼", "주요 버튼입니다. 색과 모양은 디자인 시스템에서 가져옵니다."]
-  };
-  $all("[data-pk1]").forEach(function(b){
-    b.addEventListener("click", function(){
-      var k = b.dataset.pk1;
-      $all("[data-pk1]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
-      $all("[data-pk1b]").forEach(function(x){ x.classList.toggle("on", x.dataset.pk1b === k); });
-      var n = document.querySelector("[data-pk1-name]"), d = document.querySelector("[data-pk1-desc]");
-      if (n) n.textContent = pk1Info[k][0];
-      if (d) d.textContent = pk1Info[k][1];
-    });
-  });
-
-  /* 3단계: 목데이터와 보기 바꾸기 */
+  /* 디자인 협업 작업 공간 개념 목업 */
   (function(){
     var prev = document.querySelector("[data-pk3-prev]");
     if (!prev) return;
     var tbody = prev.querySelector("[data-pk3-rows]");
     var sets = {
-      base: { n: ["24", "5", "2"], rows: [["#1042", "머그컵", "처리 대기", "12/22"], ["#1041", "노트 세트", "배송 중", "12/20"], ["#1040", "에코백", "완료", "12/19"]] },
-      many: { n: ["1,284", "97", "31"], rows: [["#9876", "아주 긴 상품 이름이 들어가면 줄이 어떻게 보이는지 확인", "처리 대기", "12/23"], ["#9875", "무선 키보드", "처리 대기", "12/23"], ["#9874", "머그컵", "배송 중", "12/22"], ["#9873", "노트 세트", "배송 중", "12/21"], ["#9872", "에코백", "완료", "12/20"]] },
+      base: { n: ["24", "5", "2"], rows: [["#1042", "머그컵", "처리 대기"], ["#1041", "노트 세트", "배송 중"], ["#1040", "에코백", "완료"]] },
+      many: { n: ["1,284", "97", "31"], rows: [["#9876", "아주 긴 상품 이름이 들어가면 줄이 어떻게 보이는지 확인", "처리 대기"], ["#9875", "무선 키보드", "처리 대기"], ["#9874", "머그컵", "배송 중"], ["#9873", "노트 세트", "배송 중"], ["#9872", "에코백", "완료"]] },
       empty: { n: ["0", "0", "0"], rows: [] }
     };
-    var state = { data: "base", ver: "now" };
+    var dataKey = "base";
     function cell(t, cls){ var td = document.createElement("td"); if (cls){ var s = document.createElement("span"); s.className = cls; s.textContent = t; td.appendChild(s); } else td.textContent = t; return td; }
     function render(){
-      var set = sets[state.data];
+      var set = sets[dataKey];
       $all("[data-pk3-n]", prev).forEach(function(b){ b.textContent = set.n[+b.dataset.pk3N]; });
       while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
       set.rows.forEach(function(r){
         var tr = document.createElement("tr");
         tr.appendChild(cell(r[0])); tr.appendChild(cell(r[1]));
         tr.appendChild(cell(r[2], r[2] === "완료" ? "st done" : "st"));
-        var d = cell(r[3]); d.className = "nx"; d.setAttribute("data-pk3-next", ""); tr.appendChild(d);
         tbody.appendChild(tr);
       });
-      prev.classList.toggle("empty", state.data === "empty");
-      prev.classList.toggle("next", state.ver === "next");
+      prev.classList.toggle("empty", dataKey === "empty");
     }
     $all("[data-pk3-data]").forEach(function(b){
       b.addEventListener("click", function(){
-        state.data = b.dataset.pk3Data;
+        dataKey = b.dataset.pk3Data;
         $all("[data-pk3-data]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
         render();
       });
     });
-    $all("[data-pk3-ver]").forEach(function(b){
+    $all("[data-pk1]").forEach(function(b){
       b.addEventListener("click", function(){
-        state.ver = b.dataset.pk3Ver;
-        $all("[data-pk3-ver]").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
-        render();
+        var on = b.getAttribute("aria-pressed") !== "true", k = b.dataset.pk1;
+        $all("[data-pk1]").forEach(function(x){ x.setAttribute("aria-pressed", String(on && x === b)); });
+        $all("[data-pk1b]").forEach(function(x){ x.classList.toggle("on", on && x.dataset.pk1b === k); });
       });
     });
+    var area = document.querySelector("[data-pk-area]"), cm = document.querySelector("[data-pk-cm]");
+    if (area && cm){
+      area.addEventListener("click", function(){
+        var on = !area.classList.contains("on");
+        area.classList.toggle("on", on); cm.classList.toggle("on", on);
+      });
+    }
+    var ask = document.querySelector("[data-pk-ask]"), askBtn = document.querySelector("[data-pk-ask-btn]");
+    if (ask && askBtn){
+      ask.addEventListener("submit", function(e){
+        e.preventDefault();
+        if (prev.classList.contains("next")){
+          prev.classList.remove("next"); askBtn.textContent = "요청";
+          return;
+        }
+        askBtn.disabled = true; askBtn.textContent = "반영 중…";
+        setTimeout(function(){
+          prev.classList.add("next");
+          askBtn.disabled = false; askBtn.textContent = "되돌리기";
+        }, 700);
+      });
+    }
     render();
   })();
 
