@@ -91,6 +91,12 @@
   .sec-head h2{margin:0;font-size:clamp(29px,4.6vw,45px);font-weight:800;letter-spacing:-.03em;line-height:1.18;word-break:keep-all}
   .sec-head p{margin:17px 0 0;font-size:17px;color:var(--sub);line-height:1.7;word-break:keep-all}
   .sec-head p strong{color:var(--ink)}
+  .mock-notice{display:flex;gap:12px;align-items:flex-start;max-width:820px;margin:20px 0 0;padding:14px 16px;border:1px solid #e4e4e8;border-radius:14px;background:#fafafb;font-size:14.5px;line-height:1.65;color:#3a3a3c;word-break:keep-all}
+  .mock-notice b.lb{flex:none;font-size:12px;font-weight:800;color:#fff;background:#1d1d1f;border-radius:980px;padding:2px 10px;margin-top:2px}
+  .mock-notice p{margin:0}
+  .sec-head .mock-notice p{margin:0;font-size:14.5px;color:#3a3a3c;line-height:1.65}
+  .mock-notice.dark{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#c7d2e8}
+  .mock-notice.dark b.lb{background:#fff;color:#0f172a}
 
   /* ============ mock window chrome (공통 껍데기) ============ */
   .mock{
@@ -1241,8 +1247,8 @@
       <p class="thesis">
         디자인 시스템 컴포넌트, 그 컴포넌트로 조합해 목데이터를 입힌 화면, 화면 위에 남기는 코멘트가 <strong>하나의 작업 공간</strong>에 있습니다.
         디자이너는 이 안에서 화면을 만들고 고치고, 기획자와 관련 구성원은 같은 화면에서 실제 모습과 바뀔 내용을 확인합니다.
-        회사 내부 도구라 실제 화면과 코드는 싣지 않고, 아래에는 개념을 설명하는 컨셉 목업을 두었습니다.
       </p>
+      <div class="mock-notice dark" role="note"><b class="lb">안내</b><p>회사 내부 도구라 실제 화면과 코드는 싣지 않았습니다. 아래 화면은 개념을 설명하려고 별도로 구성한 컨셉 목업이라 실제 도구의 화면이나 문구와 다르고, 데이터는 모두 가상입니다.</p></div>
 
       <div class="pk-grid pkc-grid">
         <div class="mock" aria-label="디자인 협업 작업 공간 컨셉 목업">
@@ -1344,10 +1350,9 @@
       <p class="kicker">프로젝트</p>
       <h2 id="proj-title">맡았던 화면과, 만들며 풀어낸 문제</h2>
       <p>
-        각 화면은 <strong>실제 서비스 화면을 다시 구성한 마크업 목업</strong>입니다.
-        실제 코드와 API는 쓰지 않았고, 이름과 금액 같은 데이터는 모두 예시입니다.
         탭으로 다른 화면을 보고, 오른쪽 항목을 누르면 목업에서 해당 영역이 표시됩니다.
       </p>
+      <div class="mock-notice" role="note"><b class="lb">안내</b><p>아래 서비스 화면은 모두 <strong>실제 서비스 화면을 다시 구성한 마크업 목업</strong>입니다. 원본 서비스의 코드와 실제 데이터는 쓰지 않았고, 화면 구성을 보여 주려고 이 사이트용으로 새로 작성했습니다. 화면 속 이름, 금액, 수치 같은 데이터는 모두 가상입니다.</p></div>
     </div>
 
     <!-- LLM Capsule -->
@@ -1434,7 +1439,7 @@
               </div>
             </div>
           </div>
-          <p class="mock-cap">실제 서비스 화면을 다시 구성한 마크업 목업입니다. 파일명, 모델 이름, 사람, 연락처는 모두 예시입니다. 모델 탭과 비식별·복원 보기를 눌러 볼 수 있습니다.</p>
+          <p class="mock-cap">실제 서비스 화면을 다시 구성한 마크업 목업으로, 원본 코드와 실제 데이터는 쓰지 않았습니다. 파일명, 모델 이름, 사람, 연락처는 모두 예시입니다. 모델 탭과 비식별·복원 보기를 눌러 볼 수 있습니다.</p>
         </div>
         <div>
           <dl class="spec">
@@ -1677,7 +1682,7 @@
               </div>
             </div>
           </div>
-          <p class="mock-cap">실제 서비스 화면을 다시 구성한 마크업 목업입니다. 점수, 데이터셋, 모델 결과는 모두 예시입니다.</p>
+          <p class="mock-cap">실제 서비스 화면을 다시 구성한 마크업 목업으로, 원본 코드와 실제 데이터는 쓰지 않았습니다. 점수, 데이터셋, 모델 결과는 모두 예시입니다.</p>
         </div>
         <div>
           <dl class="spec">
@@ -1949,7 +1954,7 @@
               </div>
             </div>
           </div>
-          <p class="mock-cap">실제 서비스 화면을 다시 구성한 마크업 목업입니다. 회사명, 과제명, 금액, 과제번호, 사람 이름은 모두 예시입니다. 홈의 비목 행과 계속비 표시, 신청서의 검수요청과 업로드, 온보딩 질문, 어드민 금액 입력은 눌러 볼 수 있습니다.</p>
+          <p class="mock-cap">실제 서비스 화면을 다시 구성한 마크업 목업으로, 원본 코드와 실제 데이터는 쓰지 않았습니다. 회사명, 과제명, 금액, 과제번호, 사람 이름은 모두 예시입니다. 홈의 비목 행과 계속비 표시, 신청서의 검수요청과 업로드, 온보딩 질문, 어드민 금액 입력은 눌러 볼 수 있습니다.</p>
         </div>
         <div>
           <dl class="spec">
@@ -2104,7 +2109,7 @@
               </div>
             </div>
           </div>
-          <p class="mock-cap">실제 서비스 화면을 다시 구성한 마크업 목업입니다. 컬렉션명, 티켓, 가격, 지갑 주소는 모두 예시이고 실제 제휴 프로젝트가 아닙니다. 지갑 연결, 수량, 결제 수단, 구매하기, 구매 내역 행, 티켓 선택을 눌러 볼 수 있습니다.</p>
+          <p class="mock-cap">실제 서비스 화면을 다시 구성한 마크업 목업으로, 원본 코드와 실제 데이터는 쓰지 않았습니다. 컬렉션명, 티켓, 가격, 지갑 주소는 모두 예시이고 실제 제휴 프로젝트가 아닙니다. 지갑 연결, 수량, 결제 수단, 구매하기, 구매 내역 행, 티켓 선택을 눌러 볼 수 있습니다.</p>
         </div>
         <div>
           <dl class="spec">
@@ -2187,7 +2192,7 @@
               </div>
             </div>
           </div>
-          <p class="mock-cap">실제 서비스 화면을 다시 구성한 마크업 목업입니다. 화면 구성은 기억을 바탕으로 다시 그렸고, 컬렉션명과 거래량은 모두 예시입니다.</p>
+          <p class="mock-cap">실제 서비스 화면을 다시 구성한 마크업 목업으로, 원본 코드와 실제 데이터는 쓰지 않았습니다. 화면 구성은 기억을 바탕으로 다시 그렸고, 컬렉션명과 거래량은 모두 예시입니다.</p>
         </div>
         <div>
           <dl class="spec">
@@ -2253,7 +2258,7 @@
               </div>
             </div>
           </div>
-          <p class="mock-cap" style="text-align:center">실제 서비스 화면을 다시 구성한 마크업 목업입니다. 공지, 조건 문구, 금액은 예시입니다.</p>
+          <p class="mock-cap" style="text-align:center">실제 서비스 화면을 다시 구성한 마크업 목업으로, 원본 코드와 실제 데이터는 쓰지 않았습니다. 공지, 조건 문구, 금액은 예시입니다.</p>
         </div>
         <div>
           <dl class="spec">
@@ -2325,7 +2330,7 @@
               </div>
             </div>
           </div>
-          <p class="mock-cap" style="text-align:center">실제 서비스 화면을 다시 구성한 마크업 목업입니다. 수학열매 화면이고, 점수와 단원은 예시입니다.</p>
+          <p class="mock-cap" style="text-align:center">실제 서비스 화면을 다시 구성한 마크업 목업으로, 원본 코드와 실제 데이터는 쓰지 않았습니다. 수학열매 화면이고, 점수와 단원은 예시입니다.</p>
         </div>
         <div>
           <dl class="spec">
@@ -2547,8 +2552,8 @@
 
   <footer>
     김신유 · 프론트엔드 개발자<br />
-    이 페이지의 제품 화면은 실제 서비스 화면을 다시 구성한 마크업 목업이고, 디자인 협업 작업 공간 소개만 개념을 설명하는 컨셉 목업입니다. 실제 서비스 코드와 API는 쓰지 않았고,
-    이름·금액·수치 등 화면 안의 데이터는 모두 예시입니다.<br />버전 5차 · 2026.12.18
+    이 페이지의 서비스 화면은 원본 코드나 실제 데이터를 쓰지 않고, 화면 구성을 보여 주려고 새로 작성한 마크업 목업입니다.
+    디자인 협업 작업 공간 소개는 개념을 설명하려고 별도로 구성한 컨셉 목업입니다. 화면의 데이터는 모두 가상입니다.<br />버전 5차 · 2026.12.18
   </footer>
 </main>
 
