@@ -1158,6 +1158,50 @@
   .ver-grid b{color:var(--ink)}
   .ver-headline{margin:0 0 20px;padding:16px 18px;border-radius:15px;background:var(--bg);font-size:15px;line-height:1.65;word-break:keep-all}
   .ver-headline span{display:block;font-size:12px;font-weight:700;color:var(--faint);margin-bottom:5px}
+
+  /* ===== 작업 목록, 경력 요약 ===== */
+  .work-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media (max-width:1000px){ .work-grid{grid-template-columns:repeat(2,1fr)} }
+  .work-card{position:relative;display:flex;flex-direction:column;height:100%;padding:22px 22px 20px;border-radius:22px;background:var(--bg-elev);box-shadow:var(--shadow);color:var(--ink);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
+  .work-card::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid var(--line);pointer-events:none;transition:border-color .3s ease}
+  .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .wc-no{font-size:13px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .wc-meta{font-size:12.5px;font-weight:600;color:var(--faint);white-space:nowrap}
+  .wc-title{margin-top:26px;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+  .wc-desc{margin-top:8px;font-size:14px;color:var(--sub);line-height:1.6;word-break:keep-all}
+  .wc-tags{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:5px}
+  .wc-tags span,.cv-tags span{font-size:11.5px;font-weight:600;color:var(--sub);background:var(--bg);border-radius:980px;padding:3px 9px}
+  .wc-go{margin-top:14px;font-size:13px;font-weight:700;color:var(--accent);opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease}
+  .wc-go i{font-style:normal;display:inline-block;transition:transform .3s ease}
+  @media (hover:hover){
+    .work-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+    .work-card:hover::after{border-color:var(--accent)}
+    .work-card:hover .wc-go{opacity:1;transform:none}
+    .work-card:hover .wc-go i{transform:translateX(4px)}
+  }
+  @media (hover:none){ .wc-go{display:none} }
+  .work-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media (max-width:560px){
+    .work-grid{grid-template-columns:1fr;gap:10px}
+    .work-card{padding:16px 18px;border-radius:18px}
+    .wc-title{margin-top:10px;font-size:17px}
+    .wc-tags{padding-top:12px}
+  }
+
+  .cv-list{list-style:none;margin:0;padding:clamp(10px,2vw,18px);background:var(--bg-elev);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .cv-row{display:grid;grid-template-columns:168px 1fr;gap:24px;padding:20px clamp(12px,2.4vw,26px);border-radius:18px;transition:opacity .3s ease,background-color .3s ease}
+  .cv-row + .cv-row{margin-top:2px}
+  .cv-when{font-size:13.5px;font-weight:700;color:var(--faint);padding-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cv-what h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+  .cv-what h3 span{color:var(--accent);font-size:14px}
+  .cv-what h3 em{font-style:normal;font-size:14px;font-weight:600;color:var(--faint)}
+  .cv-what p{margin:7px 0 0;font-size:15px;color:var(--sub);line-height:1.66;word-break:keep-all;max-width:720px}
+  .cv-tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:5px}
+  @media (hover:hover) and (min-width:821px){
+    .cv-list:hover .cv-row{opacity:.45}
+    .cv-list .cv-row:hover{opacity:1;background:var(--bg)}
+  }
+  @media (max-width:620px){ .cv-row{grid-template-columns:1fr;gap:4px;padding:16px 12px} }
   @media print{
     nav,.hero-cta,.tabs,.hint{display:none!important}
     body{background:#fff}
@@ -1179,7 +1223,7 @@
     .nav-links{gap:2px}
     .nav-links a{padding:10px 5px;font-size:13px}
     .nav-links a:nth-child(2){display:revert}
-    .nav-links a:nth-child(1){display:none}
+    .nav-links a:nth-child(1){display:revert}
     .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
     .tabs::-webkit-scrollbar{display:none}
     .tabs button{flex:none;white-space:nowrap}
@@ -1209,7 +1253,7 @@
   nav{transition:background-color .4s ease,border-color .4s ease}
   nav.on-dark{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
   nav.on-dark .nav-name,nav.on-dark .nav-links a{color:#f5f5f7}
-  .hero{position:relative;margin-top:-53px;min-height:100svh;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#07080c;color:#f5f5f7;overflow:hidden}
+  .hero{position:relative;margin-top:-53px;min-height:84svh;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#07080c;color:#f5f5f7;overflow:hidden}
   .hero-glow{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 30% 40%,rgba(64,120,255,.28),transparent 70%),radial-gradient(35% 30% at 72% 62%,rgba(167,139,250,.22),transparent 70%);filter:blur(20px);animation:glow 16s ease-in-out infinite alternate}
   @keyframes glow{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(4%,3%,0) scale(1.08)}}
   .hero-in{position:relative;padding:0 20px;will-change:transform,opacity}
@@ -1284,8 +1328,7 @@
     <span class="nav-name">김신유</span>
     <div class="nav-links">
       <a href="#about">소개</a>
-      <a href="#packages">대표 작업</a>
-      <a href="#projects">프로젝트</a>
+      <a href="#work">작업</a>
       <a href="#career">경력</a>
       <a href="#contact">연락처</a>
     </div>
@@ -1332,6 +1375,147 @@
     <div class="stat" role="listitem"><b><span class="count" data-to="100">100</span>곳+</b><span>루모스 사용 기업 (재직 당시)<br />누적 500곳 이상</span></div>
     <div class="stat" role="listitem"><b>약 <span class="count" data-to="2">2</span>개월</b><span>LLM Capsule 출시까지<br />프론트엔드 전담</span></div>
   </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="sec-head reveal">
+      <h2 id="work-title">작업</h2>
+      <p>카드를 누르면 화면 목업과 담당 범위로 이동합니다.</p>
+    </div>
+    <ol class="work-grid" data-stagger>
+      <li><a class="work-card" href="#packages">
+        <span class="wc-top"><span class="wc-no">01</span><span class="wc-meta">큐빅 · 2026</span></span>
+        <span class="wc-title">디자인 협업 작업 공간</span>
+        <span class="wc-desc">디자이너와 FE가 같은 화면에서 일하는 사내 작업 공간</span>
+        <span class="wc-tags"><span>팀 작업</span><span>컨셉 목업</span></span>
+        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+      </a></li>
+      <li><a class="work-card" href="#llmcapsule">
+        <span class="wc-top"><span class="wc-no">02</span><span class="wc-meta">큐빅 · 2026</span></span>
+        <span class="wc-title">LLM Capsule</span>
+        <span class="wc-desc">문서 비식별화 솔루션. 프론트엔드 단독으로 약 2개월 만에 출시</span>
+        <span class="wc-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Zustand</span></span>
+        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+      </a></li>
+      <li><a class="work-card" href="#syntitan">
+        <span class="wc-top"><span class="wc-no">03</span><span class="wc-meta">큐빅 · 2026</span></span>
+        <span class="wc-title">Syntitan 리뉴얼</span>
+        <span class="wc-desc">AI-Ready 데이터 플랫폼. 데이터 레디와 모델 레디 화면 담당</span>
+        <span class="wc-tags"><span>React</span><span>TypeScript</span><span>Zustand</span></span>
+        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+      </a></li>
+      <li><a class="work-card" href="#lumos">
+        <span class="wc-top"><span class="wc-no">04</span><span class="wc-meta">루모스 · 2024–2026</span></span>
+        <span class="wc-title">국가 사업비 자동화 솔루션</span>
+        <span class="wc-desc">사용자·어드민 프론트엔드 전담. 재직 당시 100곳 이상 사용</span>
+        <span class="wc-tags"><span>React</span><span>TypeScript</span><span>Zustand</span></span>
+        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+      </a></li>
+      <li><a class="work-card" href="#launchpad">
+        <span class="wc-top"><span class="wc-no">05</span><span class="wc-meta">팔라 · 2022</span></span>
+        <span class="wc-title">Pala NFT 런치패드</span>
+        <span class="wc-desc">지갑 연결, 원화 결제, 라운드 판정. 30회 이상 오픈</span>
+        <span class="wc-tags"><span>React</span><span>TypeScript</span><span>MobX</span><span>React Query</span></span>
+        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+      </a></li>
+      <li><a class="work-card" href="#exchange">
+        <span class="wc-top"><span class="wc-no">06</span><span class="wc-meta">팔라 · 2022–2023</span></span>
+        <span class="wc-title">Pala NFT 거래소 · 베네핏 앱</span>
+        <span class="wc-desc">주요 페이지 리뉴얼, 배너·팝업 어드민, 앱 이식</span>
+        <span class="wc-tags"><span>Next.js</span><span>TypeScript</span><span>Redux</span><span>React Query</span></span>
+        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+      </a></li>
+      <li><a class="work-card" href="#sero">
+        <span class="wc-top"><span class="wc-no">07</span><span class="wc-meta">이지피크 · 2023–2024</span></span>
+        <span class="wc-title">SERO 세금 환급 서비스</span>
+        <span class="wc-desc">랜딩부터 환급 신청까지 사용자 화면 개발과 출시</span>
+        <span class="wc-tags"><span>React</span></span>
+        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+      </a></li>
+      <li><a class="work-card" href="#edtech">
+        <span class="wc-top"><span class="wc-no">08</span><span class="wc-meta">티맥스에이아이 · 2019–2022</span></span>
+        <span class="wc-title">교육 서비스 3종</span>
+        <span class="wc-desc">알투플러스, 수학열매, WaplStudy와 공통 컴포넌트 core-ui</span>
+        <span class="wc-tags"><span>React</span><span>MobX</span></span>
+        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+      </a></li>
+    </ol>
+  </section>
+
+  <section id="career" aria-labelledby="career-title">
+    <div class="sec-head reveal">
+      <h2 id="career-title">경력</h2>
+    </div>
+    <ol class="cv-list reveal">
+      <li class="cv-row">
+        <div class="cv-when">2026.02 – 현재</div>
+        <div class="cv-what">
+          <h3>큐빅 <span>CUBIG</span><em>프론트엔드 개발</em></h3>
+          <p>LLM Capsule 프론트엔드를 전담해 약 2개월 만에 출시했고, T-Challenge 2026 준우승 때 시연 화면을 만들었습니다. Syntitan 리뉴얼에서는 데이터 레디와 모델 레디 화면을 맡았습니다.</p>
+          <div class="cv-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Zustand</span></div>
+        </div>
+      </li>
+      <li class="cv-row">
+        <div class="cv-when">2024.08 – 2026.02</div>
+        <div class="cv-what">
+          <h3>루모스<em>프론트엔드 개발</em></h3>
+          <p>국가 사업비 자동화 솔루션의 사용자·어드민 프론트엔드를 1년 7개월 동안 전담했습니다. 재직 당시 100곳 이상, 누적 500곳 이상의 기업이 사용했습니다.</p>
+          <div class="cv-tags"><span>React</span><span>TypeScript</span><span>Zustand</span></div>
+        </div>
+      </li>
+      <li class="cv-row">
+        <div class="cv-when">2023.12 – 2024.07</div>
+        <div class="cv-what">
+          <h3>이지피크<em>프론트엔드 개발</em></h3>
+          <p>세금 환급 서비스 SERO의 사용자 화면 전 구간을 개발해 출시했고, 정부 포털 데이터 자동 수집 기능을 만들었습니다.</p>
+          <div class="cv-tags"><span>React</span></div>
+        </div>
+      </li>
+      <li class="cv-row">
+        <div class="cv-when">2022.04 – 2023.11</div>
+        <div class="cv-what">
+          <h3>팔라<em>프론트엔드 개발</em></h3>
+          <p>NFT 런치패드를 30회 이상 오픈했습니다. 이후 거래소 주요 페이지 리뉴얼과 배너·팝업 어드민, 웹뷰 앱 이식을 맡았습니다.</p>
+          <div class="cv-tags"><span>React</span><span>Next.js</span><span>TypeScript</span><span>MobX</span><span>Redux</span><span>React Query</span></div>
+        </div>
+      </li>
+      <li class="cv-row">
+        <div class="cv-when">2019.09 – 2022.04</div>
+        <div class="cv-what">
+          <h3>티맥스에이아이<em>프론트엔드 개발</em></h3>
+          <p>금융교육 알투플러스, 수학열매, LMS WaplStudy의 기획과 프론트엔드를 맡았고, 공통 컴포넌트 core-ui를 만들었습니다.</p>
+          <div class="cv-tags"><span>React</span><span>MobX</span></div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="info-grid reveal">
+      <div class="info-card">
+        <h3>기술</h3>
+        <ul>
+          <li><b>TypeScript, React, Next.js, Vite</b></li>
+          <li>HTML, CSS</li>
+          <li>Zustand, MobX, Redux, React Query</li>
+          <li>Git, Jira, Claude</li>
+          <li>Photoshop, Illustrator</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>학력 · 자격</h3>
+        <ul>
+          <li><b>경희대학교</b> 환경조경디자인학과 학사</li>
+          <li><b>정보처리기사</b> (2019)</li>
+          <li>자바 기반 웹 개발자 양성 과정 수료</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>사이드 프로젝트 · 외주</h3>
+        <ul>
+          <li><b>Shelf</b>: macOS 클립보드 앱 (Swift, 2026) · <a href="https://github.com/seenew22/Shelf-releases" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><b>프리랜스 외주</b>: Cafe24, Imweb, 티스토리 기반 홈페이지와 쇼핑몰</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="summary" aria-labelledby="summary-title" style="padding-top:34px">
@@ -2480,82 +2664,6 @@
   </section>
 
   <!-- ============ CAREER ============ -->
-  <section id="career" aria-labelledby="career-title">
-    <div class="sec-head reveal">
-      <h2 id="career-title">경력</h2>
-    </div>
-    <div class="timeline reveal">
-      <div class="tl-row">
-        <div class="tl-when">2026.02 – 현재</div>
-        <div class="tl-what">
-          <h3>큐빅 <span>CUBIG</span></h3>
-          <p>문서 비식별화 솔루션 LLM Capsule의 프론트엔드를 전담해 약 2개월 만에 출시했고, T-Challenge 2026 준우승 때 시연 화면을 만들었습니다.
-             AI-Ready 데이터 플랫폼 Syntitan 리뉴얼에서 데이터 레디와 모델 레디 화면을 맡아 구현했습니다.
-             디자인 협업 작업 공간을 팀과 함께 만들었습니다.</p>
-        </div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-when">2024.08 – 2026.02</div>
-        <div class="tl-what">
-          <h3>루모스</h3>
-          <p>국가 사업비 자동화 솔루션의 사용자·어드민 프론트엔드를 1년 7개월 동안 전담했습니다.
-             수기 운영을 웹으로 옮기고, 업무 유형별 입력 흐름과 결재 문서 자동 생성을 만들었습니다.
-             재직 당시 100곳 이상, 누적 500곳 이상의 기업이 사용했습니다.</p>
-        </div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-when">2023.12 – 2024.07</div>
-        <div class="tl-what">
-          <h3>이지피크</h3>
-          <p>세금 환급 서비스 SERO의 사용자 화면 전 구간을 개발해 출시했고, 정부 포털 데이터 자동 수집 기능을 만들었습니다.</p>
-        </div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-when">2022.04 – 2023.11</div>
-        <div class="tl-what">
-          <h3>팔라</h3>
-          <p>NFT 런치패드를 30회 이상 오픈했습니다. 지갑 연결과 원화 결제, 라운드 판정을 맡았고,
-             거래소 주요 페이지 리뉴얼과 배너·팝업 어드민, 웹뷰 앱 이식까지 이어서 맡았습니다.</p>
-        </div>
-      </div>
-      <div class="tl-row">
-        <div class="tl-when">2019.09 – 2022.04</div>
-        <div class="tl-what">
-          <h3>티맥스에이아이</h3>
-          <p>금융교육 알투플러스, 수학열매, LMS WaplStudy의 기획과 프론트엔드를 맡았고, 공통 컴포넌트 core-ui를 만들었습니다.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="info-grid reveal">
-      <div class="info-card">
-        <h3>기술</h3>
-        <ul>
-          <li><b>TypeScript, React, Next.js, Vite</b></li>
-          <li>HTML, CSS</li>
-          <li>Zustand, MobX, Redux, React Query</li>
-          <li>Git, Jira, Claude</li>
-          <li>Photoshop, Illustrator</li>
-        </ul>
-      </div>
-      <div class="info-card">
-        <h3>학력 · 자격</h3>
-        <ul>
-          <li><b>경희대학교</b> 환경조경디자인학과 학사</li>
-          <li><b>정보처리기사</b> (2019)</li>
-          <li>자바 기반 웹 개발자 양성 과정 수료</li>
-        </ul>
-      </div>
-      <div class="info-card">
-        <h3>사이드 프로젝트 · 외주</h3>
-        <ul>
-          <li><b>Shelf</b>: macOS 클립보드 앱 (Swift, 2026) · <a href="https://github.com/seenew22/Shelf-releases" target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><b>프리랜스 외주</b>: Cafe24, Imweb, 티스토리 기반 홈페이지와 쇼핑몰</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ CONTACT ============ -->
   <div class="contact reveal" id="contact">
     <h2>연락처</h2>
