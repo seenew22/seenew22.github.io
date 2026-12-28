@@ -1198,10 +1198,65 @@
   .cv-what p{margin:7px 0 0;font-size:15px;color:var(--sub);line-height:1.66;word-break:keep-all;max-width:720px}
   .cv-tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:5px}
   @media (hover:hover) and (min-width:821px){
-    .cv-list:hover .cv-row{opacity:.45}
-    .cv-list .cv-row:hover{opacity:1;background:var(--bg)}
   }
   @media (max-width:620px){ .cv-row{grid-template-columns:1fr;gap:4px;padding:16px 12px} }
+
+  /* ===== 3차: 첫 화면, 역량, 작업 목록 바 ===== */
+  .intro{padding:72px 0 0}
+  .intro-grid{display:grid;grid-template-columns:1fr 240px;gap:48px;align-items:end;border-bottom:1px solid var(--line)}
+  .intro-text{padding-bottom:40px}
+  .intro-role{margin:0;font-size:15px;font-weight:700;color:var(--accent)}
+  .intro h1{margin:6px 0 0;font-size:clamp(40px,6vw,60px);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+  .intro-lead{margin:22px 0 0;max-width:640px;font-size:clamp(18px,2.2vw,21px);font-weight:700;line-height:1.55;letter-spacing:-.015em;word-break:keep-all}
+  .intro-body{margin:12px 0 0;max-width:640px;font-size:16px;line-height:1.75;color:var(--sub);word-break:keep-all}
+  .intro-links{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:600}
+  .intro-me{margin:0;align-self:end;line-height:0}
+  .intro-me img{display:block;width:100%;height:auto;animation:meIn .7s cubic-bezier(.2,.7,.2,1) both .15s}
+  @keyframes meIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .intro .stats{margin:28px 0 0;max-width:none;box-shadow:none;background:transparent;padding:0}
+  .intro .stat{padding:0 18px}
+  .intro .stat:first-child{padding-left:0}
+  .intro .stat b{font-size:clamp(22px,3vw,30px)}
+  @media (max-width:760px){
+    .intro{padding-top:36px}
+    .intro-grid{grid-template-columns:1fr;gap:0}
+    .intro-me{order:-1;width:120px}
+    .intro-text{padding-bottom:28px}
+    .intro-text .intro-role{margin-top:14px}
+    .intro .stats{grid-template-columns:repeat(2,1fr);gap:20px 0}
+    .intro .stat:nth-child(3){padding-left:0}
+  }
+  .mini-title{margin:0 0 16px;font-size:15px;font-weight:800;color:var(--faint)}
+  .strengths{padding-top:56px}
+  .str-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .str-list li{background:var(--bg-elev);border-radius:20px;padding:20px 20px 22px;box-shadow:var(--shadow)}
+  .str-list h3{margin:0 0 8px;font-size:16.5px;font-weight:800;letter-spacing:-.015em}
+  .str-list p{margin:0;font-size:14px;line-height:1.65;color:var(--sub);word-break:keep-all}
+  @media (max-width:1000px){ .str-list{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .str-list{grid-template-columns:1fr} }
+
+  .wnav{position:sticky;top:52px;z-index:40;margin:0 -22px 22px;padding:0 22px;background:var(--bg);border:0}
+  .wnav::before{content:"";position:absolute;inset:0;background:var(--bg);opacity:.92;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:-1}
+  .wnav-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;-webkit-overflow-scrolling:touch}
+  .wnav-in::-webkit-scrollbar{display:none}
+  .wnav a{flex:none;font-size:13.5px;font-weight:600;color:var(--sub);background:var(--bg-elev);border:1px solid var(--line);border-radius:980px;padding:7px 14px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+  .wnav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  @media (hover:hover){ .wnav a:hover{color:var(--ink);border-color:var(--faint)} .wnav a.on:hover{color:var(--bg)} }
+  #work .project,#work .featured{scroll-margin-top:112px}
+  #work .featured{margin-bottom:28px}
+  .featured h3{margin:0;font-size:clamp(25px,3.8vw,36px);font-weight:800;letter-spacing:-.028em;line-height:1.22;word-break:keep-all}
+  .featured .kicker{font-size:13.5px}
+  .pkc-solo{margin-top:30px}
+  .pkc-solo .mock-cap{color:#8fa3c6;margin-top:12px}
+  .pkc-time strong{color:#fff;font-weight:700}
+  .proj-body.solo{grid-template-columns:1fr;max-width:820px}
+  .cases.one{grid-template-columns:1fr;max-width:820px}
+  .did li:not([data-hl]){cursor:default}
+  .did li:not([data-hl]) .num{background:#c7c7cc}
+  @media (hover:hover){ .did li:not([data-hl]):hover{background:var(--bg)} }
+  .did .svc{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--faint);margin-bottom:2px}
+  .info-card .sub{display:block;font-size:13px;color:var(--faint);margin-top:2px}
+  .cv-row{transition:none}
   @media print{
     nav,.hero-cta,.tabs,.hint{display:none!important}
     body{background:#fff}
@@ -1296,7 +1351,7 @@
   }
 
   /* 등장 모션 */
-  .reveal{opacity:0;transform:translateY(64px) scale(.985);filter:blur(6px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none;filter:none}
   [data-stagger]>*{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--si,0) * 90ms)}
   [data-stagger].in>*{opacity:1;transform:none}
@@ -1323,11 +1378,10 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <div class="scroll-bar" aria-hidden="true"><i></i></div>
-<nav aria-label="주요 메뉴" class="on-dark">
+<nav aria-label="주요 메뉴">
   <div class="nav-in">
     <span class="nav-name">김신유</span>
     <div class="nav-links">
-      <a href="#about">소개</a>
       <a href="#work">작업</a>
       <a href="#career">경력</a>
       <a href="#contact">연락처</a>
@@ -1335,342 +1389,50 @@
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-in" data-hero>
-    <p class="hero-role">Frontend Engineer</p>
-    <h1 class="hero-word"><span class="sr">김신유, 프론트엔드 개발자</span><span class="hero-letters" aria-hidden="true"><span class="ch" style="--i:0">s</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">e</span><span class="ch" style="--i:3">n</span><span class="ch" style="--i:4">e</span><span class="ch" style="--i:5">w</span></span></h1>
-    <p class="hero-name">김신유<span>경력 7년+</span></p>
-  </div>
-  <div class="hero-foot">
-    <div class="hero-links">
-      <a href="mailto:ksy974@naver.com">ksy974@naver.com</a>
-      <a href="https://github.com/seenew22" target="_blank" rel="noopener">github.com/seenew22</a>
-    </div>
-    <span class="hero-years">2019 — 2026</span>
-  </div>
-  <a class="scroll-cue" href="#about" aria-label="소개로 이동"><span></span></a>
-</header>
-
 <main class="wrap" id="main">
 
-  <section id="about" aria-labelledby="about-title" class="about">
-    <div class="about-grid">
-      <figure class="about-photo reveal">
-        <div class="about-photo-in" data-parallax><img src="photo.jpg" width="400" height="514" alt="김신유" loading="lazy" /></div>
-      </figure>
-      <div class="about-text reveal">
-        <h2 id="about-title">소개</h2>
-        <p>환경조경디자인학과를 졸업하고, ‘하고 싶은 일을 하자’는 생각으로 재미있던 웹 퍼블리싱 외주에서 개발을 시작했습니다. 이후 자바 기반 웹 개발자 교육을 수료했고, React 기반 프론트엔드 개발자로 일해 왔습니다.</p>
-        <p>7년간 교육, Web3, 세무, 정부 사업비, AI 데이터 솔루션 도메인에서 사용자 화면과 어드민을 함께 만들었습니다. 기획, 디자인, 백엔드 등 여러 직무와 소통하며 제품을 고도화하는 업무 방식을 즐기며, 최근에는 LLM 기반 AI 솔루션 회사에서 프론트엔드를 개발했습니다.</p>
-        <p class="about-last">AI로 구현이 빨라질수록, 무엇을 만들지 함께 정하는 프론트엔드 개발자가 되고자 꾸준히 노력하고 있습니다.</p>
-        <ul class="domains" aria-label="일한 도메인" data-stagger>
-          <li>AI 데이터 솔루션</li><li>국가 사업비 자동화</li><li>NFT 마켓플레이스</li><li>NFT 민팅</li><li>교육 플랫폼</li>
-        </ul>
+  <section id="about" class="intro" aria-labelledby="about-title">
+    <div class="intro-grid">
+      <div class="intro-text">
+        <p class="intro-role">프론트엔드 개발자</p>
+        <h1 id="about-title">김신유</h1>
+        <p class="intro-lead">AI로 구현이 빨라질수록, 무엇을 만들지 함께 정하는 프론트엔드 개발자가 되고자 꾸준히 노력하고 있습니다.</p>
+        <p class="intro-body">환경조경디자인학과를 졸업하고 웹 퍼블리싱 외주로 개발을 시작했습니다. 2019년부터 교육, Web3, 세무, 정부 사업비, AI 데이터 솔루션 도메인에서 사용자 화면과 어드민을 만들어 왔습니다.</p>
+        <p class="intro-links"><a class="ul" href="mailto:ksy974@naver.com">ksy974@naver.com</a><a class="ul" href="https://github.com/seenew22" target="_blank" rel="noopener">GitHub ↗</a></p>
       </div>
+      <figure class="intro-me"><img src="memoji.png" width="360" height="332" alt="김신유 미모티콘" /></figure>
     </div>
-    <div class="stats" role="list" aria-label="주요 수치" data-stagger>
-    <div class="stat" role="listitem"><b><span class="count" data-to="7">7</span>년+</b><span>프론트엔드 경력</span></div>
-    <div class="stat" role="listitem"><b><span class="count" data-to="30">30</span>회+</b><span>팔라 NFT 런치패드 오픈<br />회차당 수천만~수억 원 규모</span></div>
-    <div class="stat" role="listitem"><b><span class="count" data-to="100">100</span>곳+</b><span>루모스 사용 기업 (재직 당시)<br />누적 500곳 이상</span></div>
-    <div class="stat" role="listitem"><b>약 <span class="count" data-to="2">2</span>개월</b><span>LLM Capsule 출시까지<br />프론트엔드 전담</span></div>
-  </div>
+    <div class="stats" role="list" aria-label="주요 수치">
+      <div class="stat" role="listitem"><b>2019년~</b><span>프론트엔드 개발</span></div>
+      <div class="stat" role="listitem"><b><span class="count" data-to="30">30</span>회+</b><span>팔라 NFT 런치패드 오픈</span></div>
+      <div class="stat" role="listitem"><b><span class="count" data-to="100">100</span>곳+</b><span>루모스 사용 기업 (재직 당시)</span></div>
+      <div class="stat" role="listitem"><b>약 <span class="count" data-to="2">2</span>개월</b><span>LLM Capsule 출시까지</span></div>
+    </div>
+  </section>
+
+  <section id="strengths" class="strengths" aria-labelledby="str-title">
+    <h2 id="str-title" class="mini-title">주요 역량</h2>
+    <ul class="str-list" data-stagger>
+      <li><h3>복잡한 업무 화면</h3><p>실무 직원들에게 흐름을 확인받으며, 분기와 예외가 많은 사업비 양식을 헷갈리지 않는 입력 흐름으로 단순화했습니다.</p></li>
+      <li><h3>기획부터 배포까지</h3><p>LLM Capsule 프론트엔드를 혼자 맡아 기획 참여부터 배포까지 약 2개월 만에 출시했고, 루모스에서도 사용자·어드민 프론트엔드를 전담했습니다.</p></li>
+      <li><h3>디자이너와의 협업</h3><p>디자인 협업 작업 공간을 팀과 함께 만들고, 디자인 시스템 컴포넌트를 디자이너, 동료 프론트엔드 개발자들과 공유하며 개발했습니다.</p></li>
+      <li><h3>결제와 외부 연동</h3><p>지갑 3종과 원화 결제(다날·토스페이먼츠)를 연동하고, 정부 포털 데이터 자동 수집 기능을 만들었습니다.</p></li>
+    </ul>
   </section>
 
   <section id="work" aria-labelledby="work-title">
     <div class="sec-head reveal">
       <h2 id="work-title">작업</h2>
-      <p>카드를 누르면 화면 목업과 담당 범위로 이동합니다.</p>
+      <p>번호가 파란 담당 항목을 누르면 목업에서 해당 영역이 표시됩니다.</p>
+      <div class="mock-notice" role="note"><b class="lb">안내</b><p>아래 서비스 화면은 모두 <strong>실제 서비스 화면을 다시 구성한 마크업 목업</strong>입니다. 원본 코드와 실제 데이터는 쓰지 않았고, 화면 속 데이터는 모두 가상입니다.</p></div>
     </div>
-    <ol class="work-grid" data-stagger>
-      <li><a class="work-card" href="#packages">
-        <span class="wc-top"><span class="wc-no">01</span><span class="wc-meta">큐빅 · 2026</span></span>
-        <span class="wc-title">디자인 협업 작업 공간</span>
-        <span class="wc-desc">디자이너와 FE가 같은 화면에서 일하는 사내 작업 공간</span>
-        <span class="wc-tags"><span>팀 작업</span><span>컨셉 목업</span></span>
-        <span class="wc-go" aria-hidden="true"><i>→</i></span>
-      </a></li>
-      <li><a class="work-card" href="#llmcapsule">
-        <span class="wc-top"><span class="wc-no">02</span><span class="wc-meta">큐빅 · 2026</span></span>
-        <span class="wc-title">LLM Capsule</span>
-        <span class="wc-desc">문서 비식별화 솔루션. 프론트엔드 단독으로 약 2개월 만에 출시</span>
-        <span class="wc-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Zustand</span></span>
-        <span class="wc-go" aria-hidden="true"><i>→</i></span>
-      </a></li>
-      <li><a class="work-card" href="#syntitan">
-        <span class="wc-top"><span class="wc-no">03</span><span class="wc-meta">큐빅 · 2026</span></span>
-        <span class="wc-title">Syntitan 리뉴얼</span>
-        <span class="wc-desc">AI-Ready 데이터 플랫폼. 데이터 레디와 모델 레디 화면 담당</span>
-        <span class="wc-tags"><span>React</span><span>TypeScript</span><span>Zustand</span></span>
-        <span class="wc-go" aria-hidden="true"><i>→</i></span>
-      </a></li>
-      <li><a class="work-card" href="#lumos">
-        <span class="wc-top"><span class="wc-no">04</span><span class="wc-meta">루모스 · 2024–2026</span></span>
-        <span class="wc-title">국가 사업비 자동화 솔루션</span>
-        <span class="wc-desc">사용자·어드민 프론트엔드 전담. 재직 당시 100곳 이상 사용</span>
-        <span class="wc-tags"><span>React</span><span>TypeScript</span><span>Zustand</span></span>
-        <span class="wc-go" aria-hidden="true"><i>→</i></span>
-      </a></li>
-      <li><a class="work-card" href="#launchpad">
-        <span class="wc-top"><span class="wc-no">05</span><span class="wc-meta">팔라 · 2022</span></span>
-        <span class="wc-title">Pala NFT 런치패드</span>
-        <span class="wc-desc">지갑 연결, 원화 결제, 라운드 판정. 30회 이상 오픈</span>
-        <span class="wc-tags"><span>React</span><span>TypeScript</span><span>MobX</span><span>React Query</span></span>
-        <span class="wc-go" aria-hidden="true"><i>→</i></span>
-      </a></li>
-      <li><a class="work-card" href="#exchange">
-        <span class="wc-top"><span class="wc-no">06</span><span class="wc-meta">팔라 · 2022–2023</span></span>
-        <span class="wc-title">Pala NFT 거래소 · 베네핏 앱</span>
-        <span class="wc-desc">주요 페이지 리뉴얼, 배너·팝업 어드민, 앱 이식</span>
-        <span class="wc-tags"><span>Next.js</span><span>TypeScript</span><span>Redux</span><span>React Query</span></span>
-        <span class="wc-go" aria-hidden="true"><i>→</i></span>
-      </a></li>
-      <li><a class="work-card" href="#sero">
-        <span class="wc-top"><span class="wc-no">07</span><span class="wc-meta">이지피크 · 2023–2024</span></span>
-        <span class="wc-title">SERO 세금 환급 서비스</span>
-        <span class="wc-desc">랜딩부터 환급 신청까지 사용자 화면 개발과 출시</span>
-        <span class="wc-tags"><span>React</span></span>
-        <span class="wc-go" aria-hidden="true"><i>→</i></span>
-      </a></li>
-      <li><a class="work-card" href="#edtech">
-        <span class="wc-top"><span class="wc-no">08</span><span class="wc-meta">티맥스에이아이 · 2019–2022</span></span>
-        <span class="wc-title">교육 서비스 3종</span>
-        <span class="wc-desc">알투플러스, 수학열매, WaplStudy와 공통 컴포넌트 core‑ui</span>
-        <span class="wc-tags"><span>React</span><span>MobX</span></span>
-        <span class="wc-go" aria-hidden="true"><i>→</i></span>
-      </a></li>
-    </ol>
-  </section>
+    <nav class="wnav" aria-label="작업 목록"><div class="wnav-in"><a href="#llmcapsule">LLM Capsule</a><a href="#syntitan">Syntitan</a><a href="#packages">디자인 협업 작업 공간</a><a href="#lumos">국가 사업비 자동화</a><a href="#sero">SERO</a><a href="#launchpad">Pala 런치패드</a><a href="#exchange">Pala 거래소·앱</a><a href="#edtech">교육 서비스</a></div></nav>
 
-  <section id="career" aria-labelledby="career-title">
-    <div class="sec-head reveal">
-      <h2 id="career-title">경력</h2>
-    </div>
-    <ol class="cv-list reveal">
-      <li class="cv-row">
-        <div class="cv-when">2026.02 – 현재</div>
-        <div class="cv-what">
-          <h3>큐빅 <span>CUBIG</span><em>프론트엔드 개발</em></h3>
-          <p>LLM Capsule 프론트엔드를 전담해 약 2개월 만에 출시했고, T-Challenge 2026 준우승 때 시연 화면을 만들었습니다. Syntitan 리뉴얼에서는 데이터 레디와 모델 레디 화면을 맡았습니다.</p>
-          <div class="cv-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Zustand</span></div>
-        </div>
-      </li>
-      <li class="cv-row">
-        <div class="cv-when">2024.08 – 2026.02</div>
-        <div class="cv-what">
-          <h3>루모스<em>프론트엔드 개발</em></h3>
-          <p>국가 사업비 자동화 솔루션의 사용자·어드민 프론트엔드를 1년 7개월 동안 전담했습니다. 재직 당시 100곳 이상, 누적 500곳 이상의 기업이 사용했습니다.</p>
-          <div class="cv-tags"><span>React</span><span>TypeScript</span><span>Zustand</span></div>
-        </div>
-      </li>
-      <li class="cv-row">
-        <div class="cv-when">2023.12 – 2024.07</div>
-        <div class="cv-what">
-          <h3>이지피크<em>프론트엔드 개발</em></h3>
-          <p>세금 환급 서비스 SERO의 사용자 화면 전 구간을 개발해 출시했고, 정부 포털 데이터 자동 수집 기능을 만들었습니다.</p>
-          <div class="cv-tags"><span>React</span></div>
-        </div>
-      </li>
-      <li class="cv-row">
-        <div class="cv-when">2022.04 – 2023.11</div>
-        <div class="cv-what">
-          <h3>팔라<em>프론트엔드 개발</em></h3>
-          <p>NFT 런치패드를 30회 이상 오픈했습니다. 이후 거래소 주요 페이지 리뉴얼과 배너·팝업 어드민, 웹뷰 앱 이식을 맡았습니다.</p>
-          <div class="cv-tags"><span>React</span><span>Next.js</span><span>TypeScript</span><span>MobX</span><span>Redux</span><span>React Query</span></div>
-        </div>
-      </li>
-      <li class="cv-row">
-        <div class="cv-when">2019.09 – 2022.04</div>
-        <div class="cv-what">
-          <h3>티맥스에이아이<em>프론트엔드 개발</em></h3>
-          <p>금융교육 알투플러스, 수학열매, LMS WaplStudy의 기획과 프론트엔드를 맡았고, 공통 컴포넌트 core-ui를 만들었습니다.</p>
-          <div class="cv-tags"><span>React</span><span>MobX</span></div>
-        </div>
-      </li>
-    </ol>
-
-    <div class="info-grid reveal">
-      <div class="info-card">
-        <h3>기술</h3>
-        <ul>
-          <li><b>TypeScript, React, Next.js, Vite</b></li>
-          <li>HTML, CSS</li>
-          <li>Zustand, MobX, Redux, React Query</li>
-          <li>Git, Jira, Claude</li>
-          <li>Photoshop, Illustrator</li>
-        </ul>
-      </div>
-      <div class="info-card">
-        <h3>학력 · 자격</h3>
-        <ul>
-          <li><b>경희대학교</b> 환경조경디자인학과 학사</li>
-          <li><b>정보처리기사</b> (2019)</li>
-          <li>자바 기반 웹 개발자 양성 과정 수료</li>
-        </ul>
-      </div>
-      <div class="info-card">
-        <h3>사이드 프로젝트 · 외주</h3>
-        <ul>
-          <li><b>Shelf</b>: macOS 클립보드 앱 (Swift, 2026) · <a href="https://github.com/seenew22/Shelf-releases" target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><b>프리랜스 외주</b>: Cafe24, Imweb, 티스토리 기반 홈페이지와 쇼핑몰</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="summary" aria-labelledby="summary-title" style="padding-top:34px">
-    <div class="summary reveal">
-      <h2 id="summary-title">주요 역량</h2>
-      <div class="cap-list">
-        <div class="cap-row">
-          <h3>복잡한 업무 화면</h3>
-          <p>분기와 예외가 많은 사업비 양식을 업무 유형마다 <strong>필요한 항목과 증빙만 보이게</strong> 정리했습니다. 실제로 사업비 업무를 하는 직원들에게 흐름을 확인받으며 고쳤습니다.</p>
-          <p class="ev"><b>관련 작업</b> 루모스 국가 사업비 자동화 솔루션 (재직 당시 100곳 이상 사용)</p>
-        </div>
-        <div class="cap-row">
-          <h3>기획부터 배포까지</h3>
-          <p>LLM Capsule은 기획 참여부터 배포까지 <strong>프론트엔드를 혼자 맡아</strong> 약 2개월 만에 출시했습니다. 루모스에서도 사용자·어드민 프론트엔드를 전담했습니다.</p>
-          <p class="ev"><b>관련 작업</b> 큐빅 LLM Capsule, 루모스</p>
-        </div>
-        <div class="cap-row">
-          <h3>디자이너와의 협업</h3>
-          <p>디자인을 전공했습니다. 큐빅에서는 디자이너와 FE가 같은 화면에서 일하는 <strong>디자인 협업 작업 공간</strong>을 팀과 함께 만들었고, 디자인 시스템 컴포넌트를 디자이너, 동료 프론트엔드 개발자들과 공유하며 개발했습니다.</p>
-          <p class="ev"><b>관련 작업</b> 디자인 협업 작업 공간, LLM Capsule, Syntitan, WaplStudy 공통 컴포넌트 core-ui</p>
-        </div>
-        <div class="cap-row">
-          <h3>결제와 외부 연동</h3>
-          <p>지갑 3종 연결과 원화 결제(다날, 토스페이먼츠)를 붙였습니다. 원화 결제 흐름은 <strong>Express mock 서버로 먼저 검증</strong>한 뒤 백엔드와 맞췄고, 정부 포털 데이터 자동 수집도 만들었습니다.</p>
-          <p class="ev"><b>관련 작업</b> 팔라 NFT 런치패드 (30회 이상 오픈), 이지피크 SERO</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FEATURED: 디자인 협업 작업 공간 ============ -->
-  <section id="packages" aria-labelledby="pkg-title">
-    <div class="featured reveal">
-      <p class="kicker">대표 작업 · 큐빅 · 2026</p>
-      <h2 id="pkg-title">디자인 협업 작업 공간</h2>
-      <p class="pkc-sub">디자이너와 FE가 같은 화면에서 일하는 사내 작업 공간</p>
-      <p class="pkc-result">디자이너가 피그마 대신 이 작업 공간 안에서 Claude로 디자인 작업을 하게 됐습니다.</p>
-      <p class="thesis">
-        디자이너 작업 공수를 줄이려고 팀이 함께 구상했습니다. 디자인 시스템 컴포넌트와 목데이터로 화면을 만들고, 화면 위에 바로 코멘트를 남깁니다.
-        기획자와 다른 구성원도 같은 화면에서 실제 모습과 바뀔 내용을 확인합니다.
-      </p>
-      <div class="mock-notice dark" role="note"><b class="lb">안내</b><p>회사 내부 도구라 실제 화면과 코드는 싣지 않았습니다. 아래 화면은 개념을 설명하려고 별도로 구성한 컨셉 목업이라 실제 도구의 화면이나 문구와 다르고, 데이터는 모두 가상입니다.</p></div>
-
-      <div class="pk-grid pkc-grid">
-        <div class="mock" aria-label="디자인 협업 작업 공간 컨셉 목업">
-          <div class="mock-bar">
-            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-            <span class="mock-url">디자인 협업 작업 공간 · 개념도</span>
-            <span class="mock-tag">개념을 설명하는 컨셉 목업</span>
-          </div>
-          <div class="mock-scroll">
-            <div class="pkc">
-              <div class="pkc-ws">
-                <div class="pkc-tray">
-                  <p class="pkc-h">디자인 시스템 컴포넌트</p>
-                  <button type="button" data-pk1="hd" aria-pressed="false"><i class="ic hd"></i>머리글</button>
-                  <button type="button" data-pk1="card" aria-pressed="false"><i class="ic card"></i>요약 카드</button>
-                  <button type="button" data-pk1="tbl" aria-pressed="false"><i class="ic tbl"></i>목록 표</button>
-                  <button type="button" data-pk1="btn" aria-pressed="false"><i class="ic btn"></i>버튼</button>
-                  <p class="pkc-h sp">입힐 목데이터</p>
-                  <div class="pkc-seg col" role="group" aria-label="목데이터 고르기">
-                    <button type="button" data-pk3-data="base" aria-pressed="true">기본</button>
-                    <button type="button" data-pk3-data="many" aria-pressed="false">데이터 많음</button>
-                    <button type="button" data-pk3-data="empty" aria-pressed="false">빈 상태</button>
-                  </div>
-                </div>
-
-                <div class="pkc-canvas">
-                  <div class="pkc-prev" data-pk3-prev>
-                    <div class="pkc-ph pkc-blk" data-pk1b="hd">
-                      <b>예시 서비스 · 주문 목록</b>
-                      <span class="pkc-new" data-pk3-next>방금 바뀐 부분</span>
-                    </div>
-                    <div class="pkc-sum">
-                      <div class="pkc-blk" data-pk1b="card"><span>오늘 주문</span><b data-pk3-n="0">24</b></div>
-                      <div class="pkc-blk" data-pk1b="card"><span>처리 대기</span><b data-pk3-n="1">5</b></div>
-                      <div class="pkc-blk nx" data-pk1b="card" data-pk3-next><span>취소 요청</span><b data-pk3-n="2">2</b></div>
-                    </div>
-                    <div class="pkc-blk pkc-tblw" data-pk1b="tbl">
-                      <table class="pkc-tbl">
-                        <thead><tr><th>주문</th><th>상품</th><th>상태</th></tr></thead>
-                        <tbody data-pk3-rows></tbody>
-                      </table>
-                      <div class="pkc-empty" data-pk3-empty>아직 주문이 없어요. 빈 화면의 안내 문구도 미리 확인합니다.</div>
-                    </div>
-                    <div class="pkc-foot"><span class="pkc-blk pkc-btn" data-pk1b="btn">새 주문</span></div>
-                    <button type="button" class="pkc-area" data-pk-area aria-label="영역 코멘트 1 보기"><i>1</i></button>
-                  </div>
-                  <form class="pkc-ask" data-pk-ask>
-                    <span class="who">디자이너 → Claude</span>
-                    <span class="txt">요약 카드 옆에 취소 요청 카드를 하나 더 넣어 줘</span>
-                    <button type="submit" data-pk-ask-btn>요청</button>
-                  </form>
-                  <p class="pkc-ask-note">디자이너가 Claude에게 말로 요청하면 화면에 바로 반영되는 흐름을 보여 주려는 연출입니다. 실제 도구에 이런 버튼이 따로 있었던 것은 아닙니다.</p>
-                </div>
-
-                <div class="pkc-thread">
-                  <p class="pkc-h">영역 코멘트</p>
-                  <div class="pkc-msg" data-pk-cm><span class="pin">1</span><b>기획자</b><p>카드 사이 간격이 좁아 보여요. 실제 데이터가 많을 때도 확인하고 싶어요.</p></div>
-                  <div class="pkc-msg re"><b>디자이너</b><p>간격을 넓혔고, 목데이터를 ‘데이터 많음’으로 바꿔 보시면 돼요.</p></div>
-                  <p class="pkc-note">같은 화면을 보며 그 자리에서 이야기합니다.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="pk-side">
-          <h3>구성</h3>
-          <p><b>컴포넌트</b>는 제품이 쓰는 디자인 시스템에서 그대로 가져옵니다. 디자이너는 Claude와 함께 컴포넌트를 조합해 화면을 만들고, 목데이터를 바꿔 가며 여러 상태를 확인합니다.</p>
-          <p><b>코멘트</b>는 화면의 한 영역을 잡아 남깁니다. 기획자와 다른 구성원도 같은 화면을 보고 실제 모습과 업데이트될 내용을 확인합니다.</p>
-          <p class="mock-cap">왼쪽 컴포넌트, 목데이터, 아래 요청 버튼, 화면 위 1번 코멘트를 눌러 볼 수 있습니다.</p>
-        </div>
-      </div>
-
-      <div class="pkc-time">
-        <h4>진행 과정</h4>
-        <ol>
-          <li><b>출발점</b><span>디자이너의 작업 공수가 너무 크다는 문제에서 시작했습니다. 처음에는 제품 화면과 디자인 시스템을 피그마 없이 가져와 피그마처럼 작업할 수 있게 하는 것이 중요했습니다.</span></li>
-          <li><b>피그마 기능 옮기기</b><span>피그마에서 쓰던 영역 코멘트와 화면 흐름을 보여 주는 화면을 넣었습니다.</span></li>
-          <li><b>함께 확인하는 화면</b><span>디자인 시스템 컴포넌트로 조합하고 목데이터를 입힌 마크업 화면으로, 기획자와 관련 구성원이 실제 화면과 업데이트될 내용을 확인하게 했습니다.</span></li>
-        </ol>
-      </div>
-
-      <div class="pk-notes">
-        <div class="pk-note">
-          <h4>담당 범위</h4>
-          <p>구상은 팀이 함께 했고, 초기의 큰 틀은 동료가 만들었습니다. 그 위에 필요한 기능을 함께 붙여 나갔습니다.</p>
-        </div>
-        <div class="pk-note">
-          <h4>디자인 시스템</h4>
-          <p>회사 디자인 시스템 자체는 제가 만든 것이 아니고 주로 가져다 쓰는 입장입니다. 새 버전으로 옮길 때는 쓰는 쪽에서 불편했던 점을 디자이너와 많이 나눴습니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROJECTS ============ -->
-  <section id="projects" aria-labelledby="proj-title">
-    <div class="sec-head reveal">
-      <h2 id="proj-title">프로젝트</h2>
-      <p>탭으로 화면을 바꿔 볼 수 있고, 담당 항목을 누르면 목업에서 해당 영역이 표시됩니다.</p>
-      <div class="mock-notice" role="note"><b class="lb">안내</b><p>아래 서비스 화면은 모두 <strong>실제 서비스 화면을 다시 구성한 마크업 목업</strong>입니다. 원본 서비스의 코드와 실제 데이터는 쓰지 않았고, 화면 구성을 보여 주려고 이 사이트용으로 새로 작성했습니다. 화면 속 이름, 금액, 수치 같은 데이터는 모두 가상입니다.</p></div>
-    </div>
-
-    <!-- LLM Capsule -->
     <article class="project reveal" id="llmcapsule">
       <div class="proj-head">
         <p class="proj-meta">큐빅 · 2026.02–현재 · 문서 비식별화 솔루션</p>
         <h3>LLM Capsule<span class="sub">프론트엔드 단독, 약 2개월 만에 출시</span></h3>
-        <p class="desc">
-          민감한 문서의 식별 정보를 가린 채 LLM으로 작업하고, 결과는 고객 환경 안에서 원래 값으로 되돌려주는 솔루션입니다.
-          기획 참여부터 설계, 구현, 배포까지 <strong>프론트엔드를 전담</strong>했습니다.
-          이 제품으로 참가한 T-Challenge 2026(도이치텔레콤·T-Mobile US 주관)에서 준우승했고, 시연 화면을 만들었습니다.
-        </p>
+        <p class="desc">민감한 문서의 식별 정보를 가린 채 LLM으로 작업하고, 결과는 고객 환경 안에서 원래 값으로 되돌려주는 솔루션입니다. 이 제품으로 참가한 T-Challenge 2026(도이치텔레콤·T-Mobile US 주관)에서 준우승했고, 시연 화면을 만들었습니다.</p>
       </div>
       <div class="proj-body">
         <div>
@@ -1725,7 +1487,6 @@
                         <div class="ph">요청할 업무 내용을 입력해 주세요.</div>
                         <div class="row"><span class="mp">Atlas-L <em>기본</em> ▾</span><span class="send" aria-hidden="true">↑</span></div>
                       </div>
-                      <div class="lc2-disc">본 제품은 개인정보 보호를 지원하는 도구이며, 보안 운영 책임은 사용자 및 조직에 있습니다.</div>
                     </div>
                   </div>
                   <div class="lc2-cmp hl" data-hl="lc-2">
@@ -1739,268 +1500,49 @@
                       <div class="lc2-src"><span class="ic" style="background:#e5484d">PDF</span><div><b>용역계약서_2025_최종.pdf</b><div class="mt">1.8MB <span class="st ok">비식별 완료</span></div></div></div>
                       <div class="lc2-src"><span class="ic" style="background:#16a34a">XLSX</span><div><b>협력사 연락처 양식.xlsx</b><div class="mt">92KB <span class="st go">비식별 중</span></div></div><div class="gbar"><i style="--w:58%;--c:#3182f6"></i></div><div class="nt">최대 3분 소요됩니다.</div></div>
                     </div>
-                    <p class="ex">위의 전환이나 답변 아래 「복원 보기」를 누르면, 가려진 값과 원래 값이 같은 자리에서 바뀝니다. 원래 값도 모두 예시입니다.</p>
+                    <p class="ex">「복원 보기」를 누르면 가려진 값이 같은 자리에서 원래 값으로 바뀝니다.</p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <p class="mock-cap">파일명, 모델 이름, 사람, 연락처는 모두 예시입니다. 모델 탭과 비식별·복원 보기를 눌러 볼 수 있습니다.</p>
+          <p class="mock-cap">모델 탭과 비식별·복원 보기를 눌러 볼 수 있습니다. 파일명, 이름, 연락처는 모두 예시입니다.</p>
         </div>
         <div>
           <dl class="spec">
             <dt>역할</dt><dd>프론트엔드 전담 (기획 참여, 설계, 구현, 배포)</dd>
             <dt>기간</dt><dd>2026.02 – 현재</dd>
-            <dt>성과</dt><dd>약 2개월 만에 출시, T-Challenge 2026 준우승 시연 화면</dd>
           </dl>
           <ul class="did">
-            <li data-hl="lc-1" tabindex="0"><span class="num">1</span><span><b>여러 LLM을 고르는 대화형 채팅</b>: GPT, Gemini, Claude 등 모델을 골라 대화하고, 올린 문서를 근거로 답변을 받는 화면을 만들었습니다.</span></li>
-            <li data-hl="lc-2" tabindex="0"><span class="num">2</span><span><b>문서 업로드와 비식별 처리 상태</b>: 워크스페이스별로 PDF, CSV, TXT 문서를 올리고, 처리 중인지 끝났는지 한눈에 보이게 했습니다.</span></li>
-            <li data-hl="lc-x" tabindex="0"><span class="num">3</span><span><b>온프레미스 배포 대응</b>: 고객 환경에 설치할 수 있도록, 환경변수를 패키징 단계에서 넣게 설정을 분리했습니다.</span></li>
+            <li data-hl="lc-1" tabindex="0"><span class="num">1</span><span>여러 LLM(GPT, Gemini, Claude 등)을 골라 대화하고 문서 기반 답변을 받는 <b>대화형 채팅 UI</b>를 만들었습니다.</span></li>
+            <li data-hl="lc-2" tabindex="0"><span class="num">2</span><span>워크스페이스별 문서(PDF, CSV, TXT 등) 업로드와 <b>비식별화 처리 상태</b> 화면을 만들었습니다.</span></li>
+            <li><span class="num">3</span><span>조직·모델별 LLM 호출 수와 토큰 사용량을 보는 <b>어드민 대시보드</b>를 만들었습니다.</span></li>
+            <li><span class="num">4</span><span>온프레미스 배포를 위해 패키징 단계에서 환경변수를 주입하도록 <b>설정을 분리</b>했습니다.</span></li>
           </ul>
           <div class="stack"><span>React</span><span>TypeScript</span><span>Vite</span><span>Zustand</span></div>
         </div>
       </div>
     </article>
 
-    <!-- Syntitan -->
     <article class="project reveal" id="syntitan">
       <div class="proj-head">
         <p class="proj-meta">큐빅 · 2026.06–현재 · AI-Ready 데이터 플랫폼</p>
         <h3>Syntitan 리뉴얼<span class="sub">와이어프레임에서 시작해 약 4주 만에 새 구조로</span></h3>
-        <p class="desc">
-          기업 데이터를 진단하고, AI와 에이전트가 쓸 수 있게 보완하고 검증하는 플랫폼의 리뉴얼입니다.
-          Claude로 만든 와이어프레임을 출발점 삼아, <strong>화면마다 디자이너, 백엔드, AI 연구원과 협의하며 바로 구현</strong>했습니다.
-          제가 맡은 부분은 데이터 레디와 모델 레디 화면이고, 아래 세 화면은 모두 그 범위 안에 있습니다.
-        </p>
+        <p class="desc">기업 데이터를 진단하고, AI·에이전트가 쓸 수 있게 보완·검증하는 플랫폼의 리뉴얼입니다. 이 중 데이터 진단, 처리 결과, 모델 검증 화면의 프론트엔드를 맡았습니다.</p>
       </div>
-      <div class="proj-body">
-        <div>
-          <div class="tabs" role="group" aria-label="Syntitan 화면 전환">
-            <button type="button" data-tab="sy" data-target="ready" aria-pressed="true">데이터 레디</button>
-            <button type="button" data-tab="sy" data-target="result" aria-pressed="false">처리 결과</button>
-            <button type="button" data-tab="sy" data-target="model" aria-pressed="false">모델 레디</button>
-          </div>
-          <div class="mock" aria-label="Syntitan 목업">
-            <div class="mock-bar">
-              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-              <span class="mock-url">Syntitan</span>
-              <span class="mock-tag">실제 서비스 화면을 다시 구성한 마크업 목업</span>
-            </div>
-            <div class="mock-scroll">
-              <div class="sy">
-                <div class="sy-side" aria-hidden="true">
-                  <div class="sy-logo"><span></span>Syntitan</div>
-                  <div class="mi">워크스튜디오</div>
-                  <div class="grp">AI 레디 데이터 스테이션</div>
-                  <div class="mi sub on" data-sy-nav="ready">데이터 레디</div>
-                  <div class="mi sub" data-sy-nav="model">모델 레디</div>
-                  <div class="grp">관리</div>
-                  <div class="mi">실행 추적</div><div class="mi">커넥터</div><div class="mi">연결·적용 상태</div>
-                </div>
-                <div class="sy-main">
-                  <div class="sy-top"><span class="crumb">AI 레디 데이터 스테이션 / <b data-sy-crumb>데이터 레디</b></span><span class="seg"><span class="on">Simple</span><span>Expert</span></span><span class="ai-btn">AI Assistant</span></div>
-
-                  <!-- 데이터 레디 · 6축 진단 -->
-                  <div class="mock-panel show" data-panel="sy-ready">
-                    <div class="sy2">
-                      <div class="sy2-steps"><span class="s done"><i>1</i>목적과 자료</span><span class="ln done"></span><span class="s cur"><i>2</i>6축 진단</span><span class="ln"></span><span class="s"><i>3</i>처리안 검토</span><span class="ln"></span><span class="s"><i>4</i>결과·검증</span></div>
-                      <div class="sy2-h"><div><b>무엇을 바꿔야 쓸 수 있는지 확인하세요.</b><p>발견한 문제와 업무 목적을 바탕으로 처리안을 제안해요.</p></div></div>
-                      <div class="sy2-two">
-                        <div class="sy2-col">
-                          <div>
-                            <p class="sy2-sec">제품이 이해한 이번 업무</p>
-                            <div class="sy2-goal"><span class="ai-t" style="font-size:12px">AI가 이해한 목적</span><span class="tx">문의 유형별 첫 응답 시간을 비교해 요일별 상담 인력 배치를 정하려고 해요.</span><span class="ds">고객 문의 로그 2025 Q3 · 18열 · 42,622행 · 6.2MB</span></div>
-                          </div>
-                          <div class="hl" data-hl="sy-1">
-                            <p class="sy2-sec">자료를 여섯 관점에서 확인했어요.</p>
-                            <div class="sy2-ov">
-                              <div>
-                                <div class="sy2-tot"><span class="m-sub">데이터 준비 상태</span><b><span class="count" data-to="68">68</span></b><small>/100</small><span class="sy2-badge">주의</span></div>
-                                <div class="sy2-ax"><span>사용성</span><span class="gbar"><i style="--w:62%;--c:#8ec5ff"></i></span><span class="v">62%</span></div>
-                                <div class="sy2-ax"><span>무결성</span><span class="gbar"><i style="--w:46%;--c:#a2a4aa"></i></span><span class="v">46%</span></div>
-                                <div class="sy2-ax"><span>맥락성</span><span class="gbar"><i style="--w:71%;--c:#8ec5ff"></i></span><span class="v">71%</span></div>
-                                <div class="sy2-ax"><span>일관성</span><span class="gbar"><i style="--w:64%;--c:#8ec5ff"></i></span><span class="v">64%</span></div>
-                                <div class="sy2-ax"><span>재현성</span><span class="gbar"><i style="--w:84%;--c:#3182f6"></i></span><span class="v">84%</span></div>
-                                <div class="sy2-ax"><span>추적성</span><span class="gbar"><i style="--w:81%;--c:#3182f6"></i></span><span class="v">81%</span></div>
-                              </div>
-                              <div>
-                                <div class="sy2-call"><b>주의 구간 항목 3개</b>무결성, 사용성 항목을 먼저 검토해야 해요.</div>
-                                <svg viewBox="0 0 200 200" width="150" height="150" aria-hidden="true" style="display:block;margin-top:6px">
-                                  <g fill="none" stroke="#e6e7e9">
-                                    <polygon points="100,20 169.3,60 169.3,140 100,180 30.7,140 30.7,60"/>
-                                    <polygon points="100,46.7 146.2,73.3 146.2,126.7 100,153.3 53.8,126.7 53.8,73.3"/>
-                                    <polygon points="100,73.3 123.1,86.7 123.1,113.3 100,126.7 76.9,113.3 76.9,86.7"/>
-                                    <path d="M100 100 L100 20 M100 100 L169.3 60 M100 100 L169.3 140 M100 100 L100 180 M100 100 L30.7 140 M100 100 L30.7 60"/>
-                                  </g>
-                                  <polygon class="grow" points="100,50.4 131.9,81.6 149.2,128.4 100,151.2 41.8,133.6 43.9,67.6" fill="rgba(142,197,255,.3)" stroke="#8ec5ff" stroke-width="2"/>
-                                  <g font-size="11" fill="#7b7e85" text-anchor="middle"><text x="100" y="13">사용성</text><text x="182" y="56">무결성</text><text x="182" y="152">맥락성</text><text x="100" y="197">일관성</text><text x="18" y="152">재현성</text><text x="18" y="56">추적성</text></g>
-                                </svg>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="sy2-cards hl" data-hl="sy-1">
-                            <div class="sy2-ac"><span><span class="sy2-badge">사용성</span></span><div class="sc">62<small>/ 100</small></div><div class="gbar"><i style="--w:62%;--c:#8ec5ff"></i></div><span class="ln">해석과 근거</span></div>
-                            <div class="sy2-ac"><span><span class="sy2-badge">무결성</span></span><div class="sc">46<small>/ 100</small></div><div class="gbar"><i style="--w:46%;--c:#a2a4aa"></i></div><span class="ln">해석과 근거</span></div>
-                            <div class="sy2-ac"><span><span class="sy2-badge">맥락성</span></span><div class="sc">71<small>/ 100</small></div><div class="gbar"><i style="--w:71%;--c:#8ec5ff"></i></div><span class="ln">해석과 근거</span></div>
-                            <div class="sy2-ac"><span><span class="sy2-badge">일관성</span></span><div class="sc">64<small>/ 100</small></div><div class="gbar"><i style="--w:64%;--c:#8ec5ff"></i></div><span class="ln">해석과 근거</span></div>
-                            <div class="sy2-ac"><span><span class="sy2-badge">재현성</span></span><div class="sc">84<small>/ 100</small></div><div class="gbar"><i style="--w:84%;--c:#3182f6"></i></div><span class="ln">해석과 근거</span></div>
-                            <div class="sy2-ac"><span><span class="sy2-badge">추적성</span></span><div class="sc">81<small>/ 100</small></div><div class="gbar"><i style="--w:81%;--c:#3182f6"></i></div><span class="ln">해석과 근거</span></div>
-                          </div>
-                          <div>
-                            <p class="sy2-sec">먼저 볼 문제와 처리 방향</p>
-                            <div class="sy2-iss">
-                              <div class="sy2-is"><span class="ib">∅</span><div><b>숨은 빈 값 1,284칸</b><p>‘-’, ‘없음’, ‘N/A’가 값처럼 3개 열에 섞여 있어요.</p><span>근거 →</span></div></div>
-                              <div class="sy2-is"><span class="ib">📅</span><div><b>날짜 표기 4가지</b><p>접수일 열에 2025.07.01, 25/07/01, 7월 1일이 함께 있어요.</p><span>근거 →</span></div></div>
-                              <div class="sy2-is"><span class="ib">☎</span><div><b>연락처 원문 노출</b><p>고객 연락처 열이 가려지지 않은 채 남아 있어요.</p><span>근거 →</span></div></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="sy2-act">
-                          <div class="bd">
-                            <span class="ai-t" style="font-size:11.5px">이번 단계의 의미</span>
-                            <span class="t">자료의 상태를 알았어요.</span>
-                            <span class="d">이제 필요한 만큼 준비해요.</span>
-                            <div class="f">
-                              <div><span>진단한 자료</span><b>고객 문의 로그 2025 Q3</b></div>
-                              <div><span>제안된 처리안</span><b>6건</b></div>
-                              <div><span>먼저 볼 축</span><b>무결성 · 사용성</b></div>
-                            </div>
-                            <span class="sy2-btn pri">데이터 준비 상태 개선</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- 데이터 레디 · 처리 결과 -->
-                  <div class="mock-panel" data-panel="sy-result">
-                    <div class="sy2">
-                      <div class="sy2-steps"><span class="s done"><i>1</i>목적과 자료</span><span class="ln done"></span><span class="s done"><i>2</i>6축 진단</span><span class="ln done"></span><span class="s done"><i>3</i>처리안 검토</span><span class="ln done"></span><span class="s cur"><i>4</i>결과·검증</span></div>
-                      <div class="sy2-h"><div><b>데이터 처리 완료</b><p>선택한 데이터 처리를 마쳤어요. 변경한 업무·대상·조건의 검증은 별도로 필요해요.</p></div><span class="sy2-btn">⤓ 자료 내려받기</span><span class="sy2-btn">▤ 리포트 보기</span></div>
-                      <div class="sy2-pc">
-                        <div class="h"><span class="fd"></span><b>고객 문의 로그 2025 Q3</b><span>18열 · 42,310행</span><span>6.2MB</span><span>버전 v2 ▾</span></div>
-                        <div class="f"><div><span>종류</span>데이터 레디</div><div><span>적용한 처리</span>5건</div><div><span>데이터셋</span>고객 문의 로그 2025 Q3</div></div>
-                      </div>
-                      <div class="hl" data-hl="sy-2">
-                        <p class="sy2-sec">이번 처리로 달라진 점</p>
-                        <div class="sy2-met">
-                          <div class="sy2-mc"><span>점수 변화</span><b><em>68 ▸ </em><span class="count" data-to="86">86</span></b></div>
-                          <div class="sy2-mc"><span>적용한 처리</span><b>5<small>건</small> <small>· 실패 1건 · 남은 항목 2건</small></b></div>
-                        </div>
-                      </div>
-                      <div class="hl" data-hl="sy-2">
-                        <p class="sy2-sec">6축 데이터 상태</p>
-                        <div class="sy2-cards">
-                          <div class="sy2-ac"><span><span class="sy2-badge">사용성</span></span><div class="sc"><span class="bf">62</span><span class="ar">▶</span>96</div><div class="gbar"><span class="bf2" style="width:62%"></span><i style="--w:96%;--c:#3182f6"></i></div></div>
-                          <div class="sy2-ac"><span><span class="sy2-badge">무결성</span></span><div class="sc"><span class="bf">46</span><span class="ar">▶</span>87</div><div class="gbar"><span class="bf2" style="width:46%"></span><i style="--w:87%;--c:#3182f6"></i></div></div>
-                          <div class="sy2-ac"><span><span class="sy2-badge">맥락성</span></span><div class="sc"><span class="bf">71</span><span class="ar">▶</span>78</div><div class="gbar"><span class="bf2" style="width:71%"></span><i style="--w:78%;--c:#8ec5ff"></i></div></div>
-                          <div class="sy2-ac"><span><span class="sy2-badge">일관성</span></span><div class="sc"><span class="bf">64</span><span class="ar">▶</span>82</div><div class="gbar"><span class="bf2" style="width:64%"></span><i style="--w:82%;--c:#3182f6"></i></div></div>
-                          <div class="sy2-ac"><span><span class="sy2-badge">재현성</span></span><div class="sc"><span class="bf">84</span><span class="ar">▶</span>90</div><div class="gbar"><span class="bf2" style="width:84%"></span><i style="--w:90%;--c:#3182f6"></i></div></div>
-                          <div class="sy2-ac"><span><span class="sy2-badge">추적성</span></span><div class="sc"><span class="bf">81</span><span class="ar">▶</span>83</div><div class="gbar"><span class="bf2" style="width:81%"></span><i style="--w:83%;--c:#3182f6"></i></div></div>
-                        </div>
-                      </div>
-                      <div class="sy2-note"><b>100점이 목표는 아니에요.</b> 점수는 AI 성능이 아니라 데이터 상태를 보여줘요.</div>
-                      <div>
-                        <p class="sy2-sec">실제 자료에서 달라진 변화</p>
-                        <div class="sy2-acc">
-                          <details open><summary>날짜 표기 맞추기</summary>
-                            <div class="sy2-ba"><div><b>처리 전</b>2025.07.01 · 25/07/01 · 7월 1일</div><i aria-hidden="true">▶</i><div class="af"><b>처리 후</b>2025-07-01</div></div>
-                            <div class="sy2-info"><span><b>이 변화로 가능한 일</b>주·월 단위로 문의량을 바로 묶어 볼 수 있어요.</span><span><b>변경 기록과 근거</b>접수일 열 · 39,880행 변경 · 형식 4종 → 1종</span></div>
-                          </details>
-                          <details><summary>숨은 빈 값 찾기</summary>
-                            <div class="sy2-ba"><div><b>처리 전</b>‘-’ · ‘없음’ · ‘N/A’ 가 값처럼 들어 있음</div><i aria-hidden="true">▶</i><div class="af"><b>처리 후</b>빈 값 1,284칸으로 표시</div></div>
-                          </details>
-                          <details><summary>민감 정보 가리기</summary>
-                            <div class="sy2-ba"><div><b>처리 전</b>010-0000-0000</div><i aria-hidden="true">▶</i><div class="af"><b>처리 후</b>010-****-0000</div></div>
-                          </details>
-                          <details><summary>중복 행 정리</summary>
-                            <div class="sy2-ba"><div><b>처리 전</b>42,622행</div><i aria-hidden="true">▶</i><div class="af"><b>처리 후</b>42,310행</div></div>
-                          </details>
-                          <details><summary>같은 범주 표기 연결</summary>
-                            <div class="sy2-ba"><div><b>처리 전</b>배송 문의 · 배송문의 · 배송 관련</div><i aria-hidden="true">▶</i><div class="af"><b>처리 후</b>배송 문의</div></div>
-                          </details>
-                          <details><summary>드문 범주 묶기 <span class="sy2-badge fail">처리 실패</span></summary>
-                            <div class="sy2-info"><span>표기를 연결한 뒤에는 1% 미만인 값이 남지 않아 적용하지 않았어요.</span></div>
-                          </details>
-                        </div>
-                      </div>
-                      <div>
-                        <p class="sy2-sec">다음으로 할 수 있는 일</p>
-                        <div class="sy2-next">
-                          <div><span class="ai-t">데이터 추가 보완</span><span class="sy2-btn ter">보완 이어가기</span></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- 모델 레디 · 개선 전후 비교 -->
-                  <div class="mock-panel" data-panel="sy-model">
-                    <div class="sy2">
-                      <div class="sy2-steps"><span class="s done"><i>1</i>목적과 자료</span><span class="ln done"></span><span class="s done"><i>2</i>연관 컬럼 검토</span><span class="ln done"></span><span class="s done"><i>3</i>개선 전 상태</span><span class="ln done"></span><span class="s cur"><i>4</i>결과·검증</span></div>
-                      <div class="sy2-h"><div><b>개선 전후 비교 완료</b><p>같은 모델로 전처리 전·후 성능을 비교했어요. 결과는 이 프로젝트에 자동 저장돼요.</p></div></div>
-                      <div class="sy2-pc">
-                        <div class="h"><span class="fd"></span><b>구독 고객 이탈 예측</b><span>24열 · 12,480행</span></div>
-                        <div class="f"><div><span>종류</span>모델 레디</div><div><span>업무 종류</span>이진 분류</div><div><span>타겟 컬럼</span>이탈여부</div></div>
-                      </div>
-                      <div class="hl" data-hl="sy-3">
-                        <p class="sy2-sec">태스크 모델별 비교</p>
-                        <p class="m-sub" style="margin:-4px 0 10px">3종을 같은 조건에서 비교했어요. · F1 80% 기준으로 2종이 충족했어요.</p>
-                        <div class="sy2-tw">
-                          <table class="sy2-tb">
-                            <thead><tr><th>태스크 모델</th><th>F1 전처리 전 → 후</th><th>변동</th><th>판정</th></tr></thead>
-                            <tbody>
-                              <tr><td>Random Forest <span class="sy2-badge brand">선택됨</span></td><td><span class="bf">76.8%</span><span class="tri">▶</span><b>84.1%</b></td><td class="up">+7.3%p</td><td><span class="sy2-badge">기준 충족</span></td></tr>
-                              <tr><td>Logistic Regression</td><td><span class="bf">71.4%</span><span class="tri">▶</span><b>82.9%</b></td><td class="up">+11.5%p</td><td><span class="sy2-badge">기준 충족</span></td></tr>
-                              <tr><td>Gradient Boosting</td><td><span class="bf">74.2%</span><span class="tri">▶</span><b>78.6%</b></td><td class="up">+4.4%p</td><td><span class="sy2-badge mute">기준 미달</span></td></tr>
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                      <div>
-                        <p class="sy2-sec">결과 해석: 전처리 후 목적 기준을 넘었어요.</p>
-                        <div class="sy2-tiles">
-                          <div class="sy2-tile"><span>F1</span><b><em>0.768 ▸ </em>0.841</b></div>
-                          <div class="sy2-tile"><span>Recall</span><b><em>0.712 ▸ </em>0.836</b></div>
-                          <div class="sy2-tile"><span>Precision</span><b><em>0.834 ▸ </em>0.846</b></div>
-                        </div>
-                      </div>
-                      <div class="sy2-chart">
-                        <div>
-                          <div class="sy2-lg"><span><i style="background:#dcdddf"></i>전처리 전</span><span><i style="background:#3182f6"></i>전처리 후</span><span style="margin-left:auto">Random Forest</span></div>
-                          <svg viewBox="0 0 330 150" width="100%" height="150" aria-hidden="true">
-                            <g stroke="#f0f1f2"><line x1="30" y1="10" x2="330" y2="10"/><line x1="30" y1="40" x2="330" y2="40"/><line x1="30" y1="70" x2="330" y2="70"/><line x1="30" y1="100" x2="330" y2="100"/><line x1="30" y1="130" x2="330" y2="130"/></g>
-                            <g font-size="9" fill="#7b7e85" text-anchor="end"><text x="24" y="13">100%</text><text x="24" y="73">50%</text><text x="24" y="133">0%</text></g>
-                            <g fill="#dcdddf"><rect class="colbar" x="52" y="37.8" width="32" height="92.2" rx="6"/><rect class="colbar" x="152" y="44.6" width="32" height="85.4" rx="6"/><rect class="colbar" x="252" y="29.9" width="32" height="100.1" rx="6"/></g>
-                            <g fill="#3182f6"><rect class="colbar" x="88" y="29.1" width="32" height="100.9" rx="6"/><rect class="colbar" x="188" y="29.7" width="32" height="100.3" rx="6"/><rect class="colbar" x="288" y="28.5" width="32" height="101.5" rx="6"/></g>
-                            <g font-size="10" fill="#5b5d63" text-anchor="middle"><text x="86" y="146">F1</text><text x="186" y="146">Recall</text><text x="286" y="146">Precision</text></g>
-                          </svg>
-                        </div>
-                        <table class="sy2-cm" aria-label="혼동 행렬 예시">
-                          <thead><tr><th>실제 \ 예측</th><th>이탈</th><th>유지</th></tr></thead>
-                          <tbody><tr><th>이탈</th><td class="ok">418</td><td>82</td></tr><tr><th>유지</th><td>76</td><td class="ok">1,924</td></tr></tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="mock-cap">점수, 데이터셋, 모델 결과는 모두 예시입니다.</p>
-        </div>
+      <div class="proj-body solo">
         <div>
           <dl class="spec">
             <dt>역할</dt><dd>데이터 레디와 모델 레디 화면의 프론트엔드 개발, 화면 구조 구체화</dd>
             <dt>기간</dt><dd>2026.06 – 현재</dd>
             <dt>협업</dt><dd>디자이너, 백엔드 개발자, AI 연구원</dd>
           </dl>
-          <ul class="did">
-            <li data-hl="sy-1" data-tab-link="sy" data-target="ready" tabindex="0"><span class="num">1</span><span><b>6축 진단</b>: 여섯 관점의 점수와 레이더 차트, 먼저 볼 문제를 한 화면에 보여 줍니다.</span></li>
-            <li data-hl="sy-2" data-tab-link="sy" data-target="result" tabindex="0"><span class="num">2</span><span><b>처리 결과</b>: 처리 전후 점수 변화와 축별 비교를 보여줍니다. 누르면 화면이 바뀝니다.</span></li>
-            <li data-hl="sy-3" data-tab-link="sy" data-target="model" tabindex="0"><span class="num">3</span><span><b>모델 레디</b>: 모델마다 전처리 전후 F1을 비교하고, 고른 모델의 결과를 풀어서 보여줍니다.</span></li>
+          <ul class="did static">
+            <li><span class="num">1</span><span><b>데이터 진단</b> 화면에서 여러 관점의 점수와 차트, 먼저 볼 문제를 한 화면에 모았습니다.</span></li>
+            <li><span class="num">2</span><span><b>처리 결과</b> 화면에서 처리 전후 점수 변화를 축별로 비교해 보여 줬습니다.</span></li>
+            <li><span class="num">3</span><span><b>모델 검증</b> 화면에서 모델마다 전처리 전후 성능을 비교하고, 고른 모델의 결과를 풀어 보여 줬습니다.</span></li>
+            <li><span class="num">4</span><span>점수·차트·비교표가 많은 결과 화면을 디자이너와 함께 정리한 <b>공통 컴포넌트</b>로 일관되게 구성했습니다.</span></li>
           </ul>
-          <p class="result">점수와 차트, 비교표가 많은 결과 화면은 디자이너와 함께 정리한 공통 컴포넌트로 맞췄습니다.</p>
           <div class="stack"><span>React</span><span>TypeScript</span><span>Zustand</span></div>
         </div>
       </div>
@@ -2009,21 +1551,114 @@
         <div class="case">
           <p class="q">와이어프레임으로 시작</p>
           <h4>와이어프레임을 회의의 출발점으로</h4>
-          <p>Claude로 아티팩트 와이어프레임을 먼저 만들고 그 화면을 놓고 이야기했습니다. <b>화면마다 필요한 데이터와 흐름을 디자이너, 백엔드와 정한 뒤 바로 구현</b>하는 식으로 약 4주 만에 새 구조를 잡았습니다.</p>
+          <p>Claude로 만든 <b>아티팩트 와이어프레임</b>을 놓고 회의를 시작했습니다. 화면마다 디자이너·백엔드와 <b>필요한 데이터와 화면 흐름을 정하고</b> 바로 구현해 약 4주 만에 새 구조를 잡았습니다.</p>
         </div>
       </div>
     </article>
 
-    <!-- 루모스 -->
+    <!-- 디자인 협업 작업 공간 -->
+    <article class="featured reveal" id="packages" aria-labelledby="pkg-title">
+      <p class="kicker">큐빅 · 2026 · 디자이너·FE 협업 도구</p>
+      <h3 id="pkg-title">디자인 협업 작업 공간</h3>
+      <p class="pkc-sub">피그마 대신 제품 화면 위에서 디자이너와 FE가 함께 일하는 사내 작업 공간</p>
+      <p class="pkc-result">디자이너가 피그마 대신 이 작업 공간 안에서 Claude로 디자인 작업을 하게 됐습니다.</p>
+      <p class="thesis">디자이너의 작업 공수가 너무 크다는 문제에서 출발해 팀이 함께 구상한 디자이너·FE 협업용 사내 작업 공간입니다.</p>
+      <div class="mock-notice dark" role="note"><b class="lb">안내</b><p>회사 내부 도구라 실제 화면과 코드는 싣지 않았습니다. 아래는 개념을 설명하려고 따로 만든 <b>컨셉 목업</b>이라 실제 도구의 화면·문구와 다르고, 데이터는 모두 가상입니다.</p></div>
+
+      <div class="pkc-solo">
+        <div class="mock" aria-label="디자인 협업 작업 공간 컨셉 목업">
+          <div class="mock-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="mock-url">디자인 협업 작업 공간 · 개념도</span>
+            <span class="mock-tag">개념을 설명하는 컨셉 목업</span>
+          </div>
+          <div class="mock-scroll">
+            <div class="pkc">
+              <div class="pkc-ws">
+                <div class="pkc-tray">
+                  <p class="pkc-h">디자인 시스템 컴포넌트</p>
+                  <button type="button" data-pk1="hd" aria-pressed="false"><i class="ic hd"></i>머리글</button>
+                  <button type="button" data-pk1="card" aria-pressed="false"><i class="ic card"></i>요약 카드</button>
+                  <button type="button" data-pk1="tbl" aria-pressed="false"><i class="ic tbl"></i>목록 표</button>
+                  <button type="button" data-pk1="btn" aria-pressed="false"><i class="ic btn"></i>버튼</button>
+                  <p class="pkc-h sp">입힐 목데이터</p>
+                  <div class="pkc-seg col" role="group" aria-label="목데이터 고르기">
+                    <button type="button" data-pk3-data="base" aria-pressed="true">기본</button>
+                    <button type="button" data-pk3-data="many" aria-pressed="false">데이터 많음</button>
+                    <button type="button" data-pk3-data="empty" aria-pressed="false">빈 상태</button>
+                  </div>
+                </div>
+
+                <div class="pkc-canvas">
+                  <div class="pkc-prev" data-pk3-prev>
+                    <div class="pkc-ph pkc-blk" data-pk1b="hd">
+                      <b>예시 서비스 · 주문 목록</b>
+                      <span class="pkc-new" data-pk3-next>방금 바뀐 부분</span>
+                    </div>
+                    <div class="pkc-sum">
+                      <div class="pkc-blk" data-pk1b="card"><span>오늘 주문</span><b data-pk3-n="0">24</b></div>
+                      <div class="pkc-blk" data-pk1b="card"><span>처리 대기</span><b data-pk3-n="1">5</b></div>
+                      <div class="pkc-blk nx" data-pk1b="card" data-pk3-next><span>취소 요청</span><b data-pk3-n="2">2</b></div>
+                    </div>
+                    <div class="pkc-blk pkc-tblw" data-pk1b="tbl">
+                      <table class="pkc-tbl">
+                        <thead><tr><th>주문</th><th>상품</th><th>상태</th></tr></thead>
+                        <tbody data-pk3-rows></tbody>
+                      </table>
+                      <div class="pkc-empty" data-pk3-empty>아직 주문이 없어요. 빈 화면의 안내 문구도 미리 확인합니다.</div>
+                    </div>
+                    <div class="pkc-foot"><span class="pkc-blk pkc-btn" data-pk1b="btn">새 주문</span></div>
+                    <button type="button" class="pkc-area" data-pk-area aria-label="영역 코멘트 1 보기"><i>1</i></button>
+                  </div>
+                  <form class="pkc-ask" data-pk-ask>
+                    <span class="who">디자이너 → Claude</span>
+                    <span class="txt">요약 카드 옆에 취소 요청 카드를 하나 더 넣어 줘</span>
+                    <button type="submit" data-pk-ask-btn>요청</button>
+                  </form>
+                  <p class="pkc-ask-note">말로 요청하면 화면에 반영되는 흐름을 보여 주는 연출이며, 실제 도구에 이 버튼이 따로 있지는 않았습니다.</p>
+                </div>
+
+                <div class="pkc-thread">
+                  <p class="pkc-h">영역 코멘트</p>
+                  <div class="pkc-msg" data-pk-cm><span class="pin">1</span><b>기획자</b><p>카드 사이 간격이 좁아 보여요. 실제 데이터가 많을 때도 확인하고 싶어요.</p></div>
+                  <div class="pkc-msg re"><b>디자이너</b><p>간격을 넓혔고, 목데이터를 ‘데이터 많음’으로 바꿔 보시면 돼요.</p></div>
+                  <p class="pkc-note">같은 화면을 보며 그 자리에서 이야기합니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mock-cap">왼쪽 컴포넌트, 목데이터, 요청 버튼, 화면 위 1번 코멘트를 눌러 볼 수 있습니다.</p>
+      </div>
+
+      <div class="pkc-time">
+        <h4>진행 과정</h4>
+        <ol>
+          <li><b>출발점</b><span>피그마 없이 <strong>제품 화면과 디자인 시스템 컴포넌트</strong>를 그대로 불러와, 그 위에서 화면을 만들고 고치는 구조에서 시작했습니다.</span></li>
+          <li><b>피그마 기능 옮기기</b><span>피그마에서 쓰던 <strong>영역 코멘트</strong>와 화면 흐름 보기를 옮겨, 디자이너와 FE가 같은 화면에서 피드백하게 했습니다.</span></li>
+          <li><b>함께 확인하는 화면</b><span>디자인 시스템 컴포넌트와 목데이터로 만든 <strong>마크업 화면</strong>으로, 기획자와 구성원이 실제에 가까운 화면과 변경 사항을 바로 확인하게 했습니다.</span></li>
+        </ol>
+      </div>
+
+      <div class="pk-notes">
+        <div class="pk-note">
+          <h4>담당 범위</h4>
+          <p>구상은 팀이 함께 했고, 초기의 큰 틀은 동료가 만들었습니다. 그 위에 필요한 기능을 함께 붙여 나갔습니다.</p>
+        </div>
+        <div class="pk-note">
+          <h4>디자인 시스템</h4>
+          <p>회사 디자인 시스템은 제가 만든 것이 아니라 가져다 쓰는 입장이었고, 새 버전으로 옮길 때 쓰는 쪽에서 불편했던 점을 디자이너와 많이 나눴습니다.</p>
+        </div>
+      </div>
+    </article>
+
+
     <article class="project reveal" id="lumos">
       <div class="proj-head">
         <p class="proj-meta">루모스 · 2024.08–2026.02 · 국가 사업비 자동화 솔루션</p>
         <h3>국가 사업비 자동화 솔루션<span class="sub">사용자·어드민 프론트엔드 전담 (1년 7개월)</span></h3>
-        <p class="desc">
-          고객사의 국가과제 사업비 집행과 증빙을 대행하는 B2B 서비스의 <strong>사용자·어드민 프론트엔드를 1년 7개월 동안 혼자 맡았습니다.</strong>
-          Notion과 엑셀로 하던 수기 운영을 웹으로 옮기고, 실제로 사업비 업무를 하는 직원들에게 흐름을 확인받으며 고쳐 나갔습니다.
-          재직 당시 100곳 이상, 누적 500곳 이상의 기업이 사용했습니다.
-        </p>
+        <p class="desc">고객사의 국가과제 사업비 집행·증빙을 대행하는 B2B 서비스로, <strong>재직 당시 100곳 이상, 누적 500곳 이상의 기업</strong>이 사용했습니다. 실제 사업비 업무를 하는 직원들에게 흐름을 확인받고, 쓰면서 나온 불편을 <strong>수시로 듣고 반영해 고도화</strong>했습니다.</p>
       </div>
       <div class="proj-body">
         <div>
@@ -2258,60 +1893,110 @@
               </div>
             </div>
           </div>
-          <p class="mock-cap">회사명, 과제명, 금액, 과제번호, 사람 이름은 모두 예시입니다. 홈의 비목 행과 계속비 표시, 신청서의 검수요청과 업로드, 온보딩 질문, 어드민 금액 입력은 눌러 볼 수 있습니다.</p>
+          <p class="mock-cap">홈의 비목 행, 신청서의 검수요청과 업로드, 온보딩 질문, 어드민 금액 입력을 눌러 볼 수 있습니다. 회사명, 과제명, 금액은 모두 예시입니다.</p>
         </div>
         <div>
           <dl class="spec">
             <dt>역할</dt><dd>사용자·어드민 프론트엔드 전담</dd>
             <dt>기간</dt><dd>2024.08 – 2026.02 (1년 7개월)</dd>
-            <dt>협업</dt><dd>기획을 맡은 대표(회계사 출신), 디자이너, 백엔드 개발자, 실무 직원</dd>
+            <dt>협업</dt><dd>기획을 맡은 대표, 디자이너, 백엔드 개발자, 실무 직원</dd>
           </dl>
           <ul class="did">
-            <li data-hl="lu-1" data-tab-link="lu" data-target="home" tabindex="0"><span class="num">1</span><span><b>홈 대시보드</b>: 과제별 남은 기간과 현금·현물 잔액, 연차별 비목 금액을 한 화면에 모았습니다. 계속비가 섞인 비목은 금액을 나눠 볼 수 있게 했습니다.</span></li>
-            <li data-hl="lu-2" data-tab-link="lu" data-target="thread" tabindex="0"><span class="num">2</span><span><b>검수요청 검증 순서</b>: 기본 입력, 필수 서류, 분류 변경, 잔액 초과 순으로 검사해 막히는 이유를 바로 알 수 있게 했습니다.</span></li>
-            <li data-hl="lu-3" data-tab-link="lu" data-target="thread" tabindex="0"><span class="num">3</span><span><b>필요한 서류만 보이는 증빙 영역</b>: 업무 유형마다 필요한 서류만 보이고, 카드 내역이 연결되면 집행영수증은 자동으로 만들어지게 했습니다.</span></li>
-            <li data-hl="lu-4" data-tab-link="lu" data-target="thread" tabindex="0"><span class="num">4</span><span><b>메시지로 협업하는 스레드</b>: 담당자를 멘션하고 보완 요청을 카드형 메시지로 받는 패널을 붙였습니다.</span></li>
-            <li data-hl="lu-5" data-tab-link="lu" data-target="onb" tabindex="0"><span class="num">5</span><span><b>3단계 온보딩</b>: 답에 따라 다음 질문이 바뀌는 과제 정보 입력과 예상 견적 화면을 만들었습니다.</span></li>
-            <li data-hl="lu-6" data-tab-link="lu" data-target="admin" tabindex="0"><span class="num">6</span><span><b>어드민 고객 상세</b>: 운영자가 입력한 예산이 사용자 홈에 그대로 보이도록, 처음 값과 달라진 게 있을 때만 저장이 켜지는 세팅 화면을 만들었습니다.</span></li>
+            <li><span class="num">1</span><span>Notion·엑셀로 하던 수기 운영을 <b>웹 프로덕트로 전환</b>하고, 기존 데이터를 마이그레이션했습니다.</span></li>
+            <li data-hl="lu-3" data-tab-link="lu" data-target="thread" tabindex="0"><span class="num">2</span><span>업무 유형별로 필요한 항목·증빙만 보이게 해, 분기와 예외가 많은 사업비 양식을 <b>헷갈리지 않는 입력 흐름으로 단순화</b>했습니다.</span></li>
+            <li data-hl="lu-1" data-tab-link="lu" data-target="home" tabindex="0"><span class="num">3</span><span>여러 과제의 남은 기간·현금·현물 잔액을 보는 <b>홈 대시보드</b>와 과제·연차별 비목 금액 테이블을 만들었습니다.</span></li>
+            <li data-hl="lu-4" data-tab-link="lu" data-target="thread" tabindex="0"><span class="num">4</span><span>업무 스레드 입력값으로 <b>내부 결재 문서 자동 생성</b>을 연동하고, 담당자와 메시지로 협업하는 스레드 UI를 만들었습니다.</span></li>
+            <li data-hl="lu-6" data-tab-link="lu" data-target="admin" tabindex="0"><span class="num">5</span><span>고객·과제·업무를 관리하는 <b>어드민과 권한별 화면 제어</b>를 개발했습니다.</span></li>
           </ul>
           <div class="stack"><span>React</span><span>TypeScript</span><span>Zustand</span></div>
         </div>
       </div>
       <p class="cases-title">문제와 해결</p>
-      <div class="cases two">
+      <div class="cases">
         <div class="case">
           <p class="q">작성 중인 신청서</p>
           <h4>서버 값과 입력 중인 값을 나눠 관리</h4>
-          <p>서버에서 받은 원본과 사용자가 입력 중인 값을 <b>서로 다른 저장소로 나눠</b> 무엇이 바뀌었는지 비교할 수 있게 했습니다. 입력 중인 값은 브라우저 세션에 보관해 새로고침해도 남도록 했습니다.</p>
+          <p>서버에서 받은 원본과 사용자가 입력 중인 값을 <b>서로 다른 저장소로 나눠</b> 무엇이 바뀌었는지 비교할 수 있게 했습니다. 입력 중인 값은 브라우저 세션에 보관해 새로고침해도 남게 했습니다.</p>
         </div>
         <div class="case">
           <p class="q">검수 요청 버튼 하나</p>
           <h4>검증 순서를 정해 막히는 이유를 분명하게</h4>
-          <p>기본 입력, 필수 서류, 변경 여부, 업로드, 상태 변경, 잔액 초과 순으로 검사하게 정리했습니다. <b>증빙이 연동된 서류는 필수 검사에서 자동으로 빠지게</b> 했습니다.</p>
-        </div>
-        <div class="case">
-          <p class="q">늦게 만들어지는 문서</p>
-          <h4>결재 문서는 다시 조회하고, 전표는 브라우저에서</h4>
-          <p>서버의 결재 문서 생성이 바로 끝나지 않는 경우를 위해 <b>5초 간격으로 최대 5번 다시 조회</b>하게 했습니다. 카드 매출전표와 세금계산서는 브라우저에서 바로 PDF로 만들어 내려받게 했습니다.</p>
+          <p>기본 입력, 필수 서류, 변경 여부, 업로드, 상태 변경, 잔액 초과 순으로 검사해 막히는 이유가 바로 보이게 했습니다. <b>증빙이 연동된 서류는 필수 검사에서 자동으로 빠지게</b> 했습니다.</p>
         </div>
         <div class="case">
           <p class="q">오래된 인증 모듈</p>
           <h4>jQuery 기반 공동인증서 모듈을 React 안으로</h4>
-          <p>외부에서 받은 jQuery 모듈을 React 화면에 붙이면서, <b>스크립트가 정해진 순서로 불러와지게</b> 하고 라이선스 확인이 실패하면 다시 시도하도록 했습니다.</p>
+          <p>외부에서 받은 jQuery 모듈을 React 화면에 붙이면서, <b>스크립트가 정해진 순서로 불러와지게</b> 하고 라이선스 확인이 실패하면 다시 시도하게 했습니다.</p>
         </div>
       </div>
     </article>
 
-    <!-- 팔라 런치패드 -->
+    <article class="project reveal" id="sero">
+      <div class="proj-head">
+        <p class="proj-meta">이지피크 · 2023.12–2024.07 · 세금 환급 서비스</p>
+        <h3>SERO 세금 환급 서비스<span class="sub">랜딩부터 환급 신청까지 사용자 화면 개발·출시</span></h3>
+        <p class="desc">신규 서비스의 사용자 흐름 전 구간을 개발해 정식 출시했습니다.</p>
+      </div>
+      <div class="proj-body">
+        <div>
+          <div class="phones mock-panel show play-on-view">
+            <div class="phone" aria-label="SERO 랜딩 목업">
+              <div class="scr">
+                <span class="isl" aria-hidden="true"></span>
+                <div class="sr-top"><span class="sr-logo">SERO<span>.</span></span><span class="r"><span class="k">내 환급 진행 상태</span><span class="c">무료 환급조회</span></span></div>
+                <div class="sr-notice">공지 · 예시 공지 문구가 들어가는 자리입니다</div>
+                <div class="sr-hero">
+                  <span class="sr-pill">OPEN EVENT</span>
+                  <p class="s">사장님을 위한 세금 환급 서비스</p>
+                  <h5>지금 바로, 환급액을<br /><em>무료로</em> 조회해보세요!</h5>
+                  <span class="sr-tip">무료로 조회!</span>
+                </div>
+                <button class="sr-cta" type="button">내 숨은 돈 찾아보기</button>
+                <div class="sr-band" aria-hidden="true"><div>놓친 공제 찾기 · 조회는 무료 · 놓친 공제 찾기 · 조회는 무료 · </div><div>놓친 공제 찾기 · 조회는 무료 · 놓친 공제 찾기 · 조회는 무료 · </div></div>
+                <div class="sr-dark">
+                  <h6>하나라도 해당되는 사장님이라면,<br />환급 받을 수 있어요!</h6>
+                  <ul><li>최근 5년 안에 직원을 새로 뽑았다</li><li>청년이나 경력단절 직원을 채용했다</li><li>사업장을 옮기거나 새로 열었다</li></ul>
+                </div>
+                <span class="sr-talk">톡상담</span>
+              </div>
+            </div>
+            <div class="phone" aria-label="SERO 환급 조회 결과 목업">
+              <div class="scr">
+                <span class="isl" aria-hidden="true"></span>
+                <div class="sr-res">
+                  <div class="card"><span>예상 환급금</span><b>₩<span class="count" data-to="1284500" data-fmt="won">1,284,500</span></b><span>정부 포털 자료 수집이 끝났어요</span></div>
+                  <div style="margin-top:14px">
+                    <div class="sr-step done"><span class="n">✓</span><div><b>본인 인증</b><span>간편인증으로 시작</span></div></div>
+                    <div class="sr-step done"><span class="n">✓</span><div><b>자료 자동 수집</b><span>정부 포털에서 필요한 자료를 가져옵니다</span></div></div>
+                    <div class="sr-step done"><span class="n">✓</span><div><b>환급금 계산</b><span>놓친 공제까지 반영</span></div></div>
+                    <div class="sr-step"><span class="n">4</span><div><b>환급 신청</b><span>계좌를 입력하면 신청 완료</span></div></div>
+                  </div>
+                  <button class="sr-cta" type="button" style="margin:16px 0 0;width:100%">환급 신청하기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="mock-cap" style="text-align:center">공지, 조건 문구, 금액은 모두 예시입니다.</p>
+        </div>
+        <div>
+          <dl class="spec">
+            <dt>역할</dt><dd>사용자 화면 프론트엔드, 데이터 수집 기능</dd>
+            <dt>기간</dt><dd>2023.12 – 2024.07</dd>
+          </dl>
+          <ul class="did static">
+            <li><span class="num">1</span><span>무료 조회 유도형 랜딩부터 환급 신청, 결과 확인까지 <b>사용자 화면 전 구간</b>을 개발했습니다.</span></li>
+            <li><span class="num">2</span><span>국세청 등 <b>정부 포털 크롤링</b>으로 환급에 필요한 데이터를 자동 수집하는 기능을 만들었습니다.</span></li>
+          </ul>
+          <div class="stack"><span>React</span></div>
+        </div>
+      </div>
+    </article>
+
     <article class="project reveal" id="launchpad">
       <div class="proj-head">
         <p class="proj-meta">팔라 · 2022.06–2022.12 · NFT 런치패드</p>
         <h3>Pala NFT 런치패드<span class="sub">30회 이상 프로젝트 오픈</span></h3>
-        <p class="desc">
-          NFT 민팅 판매 페이지를 만들었습니다. <strong>30회 이상 프로젝트를 오픈</strong>했고 회차당 판매 규모는 수천만 원에서 수억 원이었습니다.
-          파트너십·마케팅 팀과 오픈 일정을 맞췄고, 오픈 시각에 사람이 몰려도 라운드와 결제 상태가 어긋나지 않게 하는 데 신경 썼습니다.
-          배포 설정과 첫 지갑 연결 구조 같은 초기 뼈대는 다른 팀원이 만들었고, 저는 그 위에서 기능을 넓혔습니다.
-        </p>
+        <p class="desc">NFT 민팅 판매 페이지로, 파트너십·마케팅 팀과 오픈 일정을 맞추며 프로젝트를 열었습니다. 배포 설정과 첫 지갑 연결 구조 같은 초기 뼈대는 다른 팀원이 만들었고, 저는 그 위에서 기능을 넓혔습니다.</p>
       </div>
       <div class="proj-body">
         <div>
@@ -2382,7 +2067,7 @@
                 <div class="pz pz-krw hl" data-hl="lp-5">
                   <div class="mock-panel show" data-panel="lpk-b">
                     <div class="pz-win" aria-hidden="true"><div class="bar">결제 창 (가짜)</div><div class="in">버튼을 누르는 순간 먼저 연 빈 창입니다. 결제 정보는 연 뒤에 채웁니다.</div></div>
-                    <div class="pz-md"><div class="mh" style="text-align:left;font-size:15px">카드 결제 진행중</div><div class="mb"><div class="pz-roll"><i></i><i></i><i></i></div><p class="pz-c">결제 후 곧 자동으로 창이 닫힙니다.<br />결제 완료 후에도 장시간 창이 닫히지 않는다면, 새로고침해주세요.</p><p class="pz-own" id="pz-poll">결제 상태 확인 중 · 5초마다</p></div></div>
+                    <div class="pz-md"><div class="mh" style="text-align:left;font-size:15px">카드 결제 진행중</div><div class="mb"><div class="pz-roll"><i></i><i></i><i></i></div><p class="pz-c">결제 후 곧 자동으로 창이 닫힙니다.<br />결제 완료 후에도 장시간 창이 닫히지 않는다면, 새로고침해주세요.</p><p class="pz-own" id="pz-poll">결제 상태 확인 중</p></div></div>
                   </div>
                   <div class="mock-panel" data-panel="lpk-a">
                     <div class="pz-md sm" style="border-radius:16px"><div class="mh" style="text-align:left">결제 승인<button type="button" class="x" aria-label="닫기">✕</button></div><div class="mb" id="pz-ab"><div class="pz-am">결제 금액 : <b>39,800 KRW</b><br />구매 개수 : <b>2</b></div><p class="pz-nt">결제 승인 버튼을 눌러야 결제가 완료됩니다.</p><div style="display:flex;justify-content:flex-end;gap:6px"><button type="button" class="pz-b g">취소</button><button type="button" class="pz-b c" id="pz-approve">결제 승인하기</button></div></div></div>
@@ -2412,59 +2097,47 @@
               </div>
             </div>
           </div>
-          <p class="mock-cap">컬렉션명, 티켓, 가격, 지갑 주소는 모두 예시이고 실제 제휴 프로젝트가 아닙니다. 지갑 연결, 수량, 결제 수단, 구매하기, 구매 내역 행, 티켓 선택을 눌러 볼 수 있습니다.</p>
+          <p class="mock-cap">지갑 연결, 수량, 결제 수단, 구매하기를 눌러 볼 수 있습니다. 컬렉션명, 가격, 지갑 주소는 실제 제휴 프로젝트가 아닌 예시입니다.</p>
         </div>
         <div>
           <dl class="spec">
             <dt>역할</dt><dd>런치패드 프론트엔드 개발, 어드민</dd>
-            <dt>기간</dt><dd>2022.06 – 2022.12 (이후 앱 이식까지 이어짐)</dd>
+            <dt>기간</dt><dd>2022.06 – 2022.12</dd>
             <dt>규모</dt><dd>30회 이상 오픈, 회차당 수천만~수억 원 판매</dd>
           </dl>
           <ul class="did">
-            <li data-hl="lp-1" data-tab-link="lp" data-target="mint" tabindex="0"><span class="num">1</span><span><b>URL 하나로 열리는 민팅 페이지</b>: 프로젝트마다 고쳐 쓰던 코드를 템플릿으로 바꿨습니다. 하드코딩 765줄을 지웠고, 이 구조로 20개 이상의 프로젝트가 열렸습니다.</span></li>
-            <li data-hl="lp-2" data-tab-link="lp" data-target="mint" tabindex="0"><span class="num">2</span><span><b>라운드와 남은 시간</b>: 블록 타임스탬프로 현재 라운드를 정하고, 10초마다 맞춘 시각 사이의 1초는 화면에서 계산했습니다. 블록 조회 훅은 팀원이 처음 만들었습니다.</span></li>
-            <li data-hl="lp-3" data-tab-link="lp" data-target="mint" tabindex="0"><span class="num">3</span><span><b>구매 상자와 결제 수단</b>: 토큰·원화 결제 선택과 구매 흐름을 맡았습니다. 진행 바와 수량 버튼은 팀원이 시작한 것을 이어 고쳤고, 구매 단계 모달은 팀원과 함께 만들었습니다.</span></li>
-            <li data-hl="lp-4" data-tab-link="lp" data-target="hist" tabindex="0"><span class="num">4</span><span><b>구매 내역과 진행 상태</b>: 결제부터 민팅 완료까지의 단계를 2초마다 다시 불러와 보여 주는 화면을 만들었습니다.</span></li>
-            <li data-hl="lp-5" data-tab-link="lp" data-target="krw" tabindex="0"><span class="num">5</span><span><b>원화 결제 창</b>: 다날·토스페이먼츠 원화 결제를 붙였고, 버튼을 누르는 즉시 결제 창을 먼저 열어 팝업 차단을 피했습니다.</span></li>
-            <li data-hl="lp-6" data-tab-link="lp" data-target="ticket" tabindex="0"><span class="num">6</span><span><b>티켓 선택</b>: 티켓 종류마다 따로 열린 런치패드를 한 화면에서 고르는 페이지와 모달을 만들었습니다. 한/영 전환과 어드민 프로젝트 등록도 맡았습니다.</span></li>
+            <li data-hl="lp-3" data-tab-link="lp" data-target="mint" tabindex="0"><span class="num">1</span><span>지갑 3종(클립·메타마스크·부리또) 연결 시 라운드별 구매 가능 여부를 판별해 <b>트랜잭션 / 원화 결제</b>(다날·토스페이먼츠)를 제공했습니다.</span></li>
+            <li data-hl="lp-2" data-tab-link="lp" data-target="mint" tabindex="0"><span class="num">2</span><span>블록 높이를 1초 간격으로 조회해 <b>현재 판매 라운드와 남은 시간</b>을 표시했고, 이후 타임스탬프 기준으로 바꿨습니다.</span></li>
+            <li data-hl="lp-5" data-tab-link="lp" data-target="krw" tabindex="0"><span class="num">3</span><span>원화 결제 → 트랜잭션 흐름을 <b>Express mock 서버</b>로 먼저 검증한 뒤 백엔드와 맞춰 구현했습니다.</span></li>
           </ul>
           <div class="stack"><span>React</span><span>TypeScript</span><span>MobX</span><span>React Query</span></div>
         </div>
       </div>
       <p class="cases-title">문제와 해결</p>
-      <div class="cases two">
+      <div class="cases">
         <div class="case">
           <p class="q">1초마다 부르던 블록 조회</p>
-          <h4>타임스탬프 기준 판정으로 호출 약 90% 감소</h4>
-          <p>처음에는 블록 높이를 1초 간격으로 조회해 라운드를 판정했습니다. 이를 <b>블록 타임스탬프 기준으로 바꾸고, 10초마다 조회한 뒤 사이의 1초는 화면에서 계산</b>하게 해 블록 조회 호출을 약 90% 줄였습니다.</p>
-        </div>
-        <div class="case">
-          <p class="q">오픈 때마다 생기던 핫픽스</p>
-          <h4>가스 한도를 서버가 정한 값으로</h4>
-          <p>가스 한도를 화면 코드에 고정해 두었더니 3개월 동안 관련 핫픽스가 9건 나왔습니다. 서버가 서명과 함께 내려주는 값을 쓰도록 바꿨습니다.</p>
+          <h4>블록 타임스탬프 기준으로 라운드 판정</h4>
+          <p>블록 높이를 1초 간격으로 조회해 라운드를 판정하던 방식을 <b>블록 타임스탬프 기준</b>으로 바꿨습니다. 조회 사이의 남은 시간은 화면에서 계산해 운영을 단순화했습니다.</p>
         </div>
         <div class="case">
           <p class="q">결제창을 다녀오면 사라지는 상태</p>
           <h4>원화 결제 왕복과 팝업 차단 해결</h4>
-          <p>결제창으로 갔다 돌아오면 선택한 내용이 사라지는 문제, 다날 결제 팝업이 브라우저에 막히는 문제를 고쳤습니다. 원화 결제부터 민팅까지의 흐름은 <b>Express mock 서버로 먼저 검증</b>한 뒤 백엔드와 맞췄습니다.</p>
+          <p>결제창으로 갔다 돌아오면 선택한 내용이 사라지는 문제를 고쳤습니다. 버튼을 누르는 즉시 결제 창을 먼저 열어 다날 결제 팝업이 브라우저에 막히지 않게 했습니다.</p>
         </div>
         <div class="case">
           <p class="q">체인이 셋</p>
           <h4>세 체인을 동시에 조회해 자동 판별</h4>
-          <p>Klaytn, Ethereum, Polygon 중 어느 체인의 프로젝트인지 세 체인 API를 동시에 조회해 판별했습니다. 지갑 라이브러리에는 대기 중 상태를 알려주는 콜백을 더해, 결제부터 민팅 완료까지의 구매 내역 화면을 만들었습니다.</p>
+          <p>Klaytn, Ethereum, Polygon 중 어느 체인의 프로젝트인지 세 체인 API를 동시에 조회해 판별했습니다. 지갑 라이브러리에 대기 중 상태 콜백을 더해 결제부터 민팅 완료까지의 구매 내역 화면을 만들었습니다.</p>
         </div>
       </div>
     </article>
 
-    <!-- 팔라 거래소 + 앱 -->
     <article class="project reveal" id="exchange">
       <div class="proj-head">
         <p class="proj-meta">팔라 · 2022.04–2023.11 · NFT 거래소와 앱</p>
         <h3>Pala NFT 거래소 · 베네핏 앱<span class="sub">주요 페이지 리뉴얼, 배너·팝업 어드민, 앱 이식</span></h3>
-        <p class="desc">
-          Next.js 기반 NFT 거래소에서 <strong>메인 등 주요 페이지 리뉴얼</strong>과 <strong>배너·팝업 관리 어드민</strong>을 맡았습니다.
-          2023년 6월부터 9월까지는 iOS·AOS 웹뷰 앱(베네핏)에 런치패드를 옮기고 다날 카드 결제를 추가했습니다.
-        </p>
+        <p class="desc">Next.js 기반 NFT 거래소의 주요 페이지 리뉴얼과 배너·팝업 관리 어드민을 맡았고, 2023년 6~9월에는 iOS·AOS 웹뷰 앱(베네핏)에 런치패드를 이식했습니다.</p>
       </div>
       <div class="proj-body">
         <div>
@@ -2502,90 +2175,19 @@
             <dt>범위</dt><dd>거래소 전체가 아니라 리뉴얼과 어드민을 맡음</dd>
           </dl>
           <ul class="did static">
-            <li><span class="num">1</span><span><b>메인·주요 페이지 리뉴얼</b>: 첫 화면과 컬렉션 탐색, 랭킹 흐름을 다시 만들었습니다.</span></li>
-            <li><span class="num">2</span><span><b>배너·팝업 어드민</b>: 운영팀이 배포 없이 배너와 팝업을 직접 등록하고 노출을 바꿀 수 있게 했습니다.</span></li>
-            <li><span class="num">3</span><span><b>베네핏 앱 이식</b>: 웹뷰 앱에 런치패드를 옮기고 다날 카드 결제를 더했습니다 (2023.06–09).</span></li>
+            <li><span class="num">1</span><span><b>Pala NFT 거래소</b>: Next.js 기반으로 메인 등 주요 페이지를 리뉴얼하고, 배너·팝업 관리 어드민 화면을 만들었습니다.</span></li>
+            <li><span class="num">2</span><span><b>베네핏 앱</b> (2023.06–09): iOS·AOS 웹뷰 앱에 런치패드를 이식하고, 다날 카드 결제를 추가했습니다.</span></li>
           </ul>
           <div class="stack"><span>Next.js</span><span>TypeScript</span><span>Redux</span><span>React Query</span></div>
         </div>
       </div>
     </article>
 
-    <!-- SERO -->
-    <article class="project reveal" id="sero">
-      <div class="proj-head">
-        <p class="proj-meta">이지피크 · 2023.12–2024.07 · 세금 환급 서비스</p>
-        <h3>SERO 세금 환급 서비스<span class="sub">랜딩부터 환급 신청까지 사용자 화면 개발·출시</span></h3>
-        <p class="desc">
-          무료 조회를 유도하는 랜딩부터 환급 신청, 결과 확인까지 <strong>사용자 화면 전 구간</strong>을 개발해 정식 출시했습니다.
-          국세청 등 정부 포털에서 환급에 필요한 데이터를 크롤링으로 자동 수집하는 기능도 만들었습니다.
-        </p>
-      </div>
-      <div class="proj-body">
-        <div>
-          <div class="phones mock-panel show play-on-view">
-            <div class="phone" aria-label="SERO 랜딩 목업">
-              <div class="scr">
-                <span class="isl" aria-hidden="true"></span>
-                <div class="sr-top"><span class="sr-logo">SERO<span>.</span></span><span class="r"><span class="k">내 환급 진행 상태</span><span class="c">무료 환급조회</span></span></div>
-                <div class="sr-notice">공지 · 예시 공지 문구가 들어가는 자리입니다</div>
-                <div class="sr-hero">
-                  <span class="sr-pill">OPEN EVENT</span>
-                  <p class="s">사장님을 위한 세금 환급 서비스</p>
-                  <h5>지금 바로, 환급액을<br /><em>무료로</em> 조회해보세요!</h5>
-                  <span class="sr-tip">무료로 조회!</span>
-                </div>
-                <button class="sr-cta" type="button">내 숨은 돈 찾아보기</button>
-                <div class="sr-band" aria-hidden="true"><div>놓친 공제 찾기 · 3분이면 끝 · 조회는 무료 · 놓친 공제 찾기 · 3분이면 끝 · 조회는 무료 · </div><div>놓친 공제 찾기 · 3분이면 끝 · 조회는 무료 · 놓친 공제 찾기 · 3분이면 끝 · 조회는 무료 · </div></div>
-                <div class="sr-dark">
-                  <h6>하나라도 해당되는 사장님이라면,<br />환급 받을 수 있어요!</h6>
-                  <ul><li>최근 5년 안에 직원을 새로 뽑았다</li><li>청년이나 경력단절 직원을 채용했다</li><li>사업장을 옮기거나 새로 열었다</li></ul>
-                </div>
-                <span class="sr-talk">톡상담</span>
-              </div>
-            </div>
-            <div class="phone" aria-label="SERO 환급 조회 결과 목업">
-              <div class="scr">
-                <span class="isl" aria-hidden="true"></span>
-                <div class="sr-res">
-                  <div class="card"><span>예상 환급금</span><b>₩<span class="count" data-to="1284500" data-fmt="won">1,284,500</span></b><span>정부 포털 자료 수집이 끝났어요</span></div>
-                  <div style="margin-top:14px">
-                    <div class="sr-step done"><span class="n">✓</span><div><b>본인 인증</b><span>간편인증으로 시작</span></div></div>
-                    <div class="sr-step done"><span class="n">✓</span><div><b>자료 자동 수집</b><span>정부 포털에서 필요한 자료를 가져옵니다</span></div></div>
-                    <div class="sr-step done"><span class="n">✓</span><div><b>환급금 계산</b><span>놓친 공제까지 반영</span></div></div>
-                    <div class="sr-step"><span class="n">4</span><div><b>환급 신청</b><span>계좌를 입력하면 신청 완료</span></div></div>
-                  </div>
-                  <button class="sr-cta" type="button" style="margin:16px 0 0;width:100%">환급 신청하기</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="mock-cap" style="text-align:center">공지, 조건 문구, 금액은 예시입니다.</p>
-        </div>
-        <div>
-          <dl class="spec">
-            <dt>역할</dt><dd>사용자 화면 프론트엔드, 데이터 수집 기능</dd>
-            <dt>기간</dt><dd>2023.12 – 2024.07</dd>
-          </dl>
-          <ul class="did static">
-            <li><span class="num">1</span><span><b>무료 조회 유도형 랜딩</b>: 첫 화면에서 조회까지 바로 이어지는 랜딩을 만들었습니다.</span></li>
-            <li><span class="num">2</span><span><b>조회부터 신청까지</b>: 인증, 자료 수집, 계산, 신청, 결과 확인 화면을 모두 맡았습니다.</span></li>
-            <li><span class="num">3</span><span><b>데이터 자동 수집</b>: 정부 포털 크롤링으로 사용자가 직접 입력할 정보를 줄였습니다.</span></li>
-          </ul>
-          <div class="stack"><span>React</span></div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 티맥스 -->
     <article class="project reveal" id="edtech">
       <div class="proj-head">
         <p class="proj-meta">티맥스에이아이 · 2019.09–2022.04 · 교육 플랫폼</p>
         <h3>교육 서비스 3종<span class="sub">알투플러스 · 수학열매 · WaplStudy</span></h3>
-        <p class="desc">
-          금융교육 <strong>알투플러스</strong>, 수학 학습 앱 <strong>수학열매</strong>, LMS <strong>WaplStudy</strong>의 기획과 프론트엔드를 맡았습니다.
-          WaplStudy에서는 공통 컴포넌트 라이브러리 core-ui를 만들고, 권한별 화면 제어와 관련 백엔드 API도 개발했습니다.
-        </p>
+        <p class="desc">금융교육 반응형 웹 알투플러스, 중학생 수학 학습 웹앱 수학열매, LMS WaplStudy의 기획과 프론트엔드를 맡았습니다.</p>
       </div>
       <div class="proj-body">
         <div>
@@ -2640,30 +2242,100 @@
             <dt>기간</dt><dd>2019.09 – 2022.04</dd>
           </dl>
           <ul class="did static">
-            <li><span class="num">1</span><span><b>수학열매</b> (2021.01–05): 학습 분석 리포트 화면과 LaTeX 수식 렌더링을 만들었습니다.</span></li>
-            <li><span class="num">2</span><span><b>알투플러스</b> (2021.06–09): 객관식, 주관식 등 문제 유형별 화면과 풀이 상태를 MobX로 관리했습니다.</span></li>
-            <li><span class="num">3</span><span><b>WaplStudy</b> (2020.06–12): 공통 컴포넌트 라이브러리 core-ui, 권한별 화면 제어와 관련 백엔드 API를 개발했습니다.</span></li>
+            <li><span class="num">1</span><span><em class="svc">알투플러스 · 2021.06–09</em>객관식·주관식 등 <b>문제 유형별 렌더링</b>과 풀이 상태를 MobX로 관리했습니다.</span></li>
+            <li><span class="num">2</span><span><em class="svc">수학열매 · 2021.01–05</em>Chart.js <b>학습 분석 리포트</b>와 LaTeX 수식 렌더링을 만들었습니다.</span></li>
+            <li><span class="num">3</span><span><em class="svc">WaplStudy · 2020.06–12</em>공통 컴포넌트 라이브러리 <b>core-ui</b>를 개발하고, 권한별 화면 제어와 관련 백엔드 API를 개발했습니다.</span></li>
           </ul>
           <div class="stack"><span>React</span><span>MobX</span></div>
         </div>
       </div>
       <p class="cases-title">문제와 해결</p>
-      <div class="cases two">
+      <div class="cases one">
         <div class="case">
           <p class="q">알투플러스 · 정답이 보이던 문제</p>
           <h4>채점을 최종 제출 때 한 번에</h4>
-          <p>문제를 불러올 때 정답이 함께 내려와 개발자 도구로 보이는 문제가 있었습니다. <b>답안을 모아 두었다가 최종 제출 때 한 번에 채점</b>하도록 바꿔 막았습니다.</p>
-        </div>
-        <div class="case">
-          <p class="q">알투플러스 · 긴 콘텐츠 목록</p>
-          <h4>검색과 스크롤을 가볍게</h4>
-          <p>콘텐츠 목록에 검색 디바운싱, 무한 스크롤, 이미지 지연 로딩을 적용했습니다.</p>
+          <p>문제를 불러올 때 정답이 함께 내려와 개발자 도구로 보이던 문제를, 답안을 모아 <b>최종 제출 때 한 번에 채점</b>하도록 바꿔 막았습니다.</p>
         </div>
       </div>
     </article>
   </section>
 
-  <!-- ============ CAREER ============ -->
+  <section id="career" aria-labelledby="career-title">
+    <div class="sec-head reveal">
+      <h2 id="career-title">경력</h2>
+    </div>
+    <ol class="cv-list reveal">
+      <li class="cv-row">
+        <div class="cv-when">2026.02 – 현재</div>
+        <div class="cv-what">
+          <h3>큐빅 <span>CUBIG</span></h3>
+          <p>LLM Capsule 프론트엔드를 혼자 맡아 약 2개월 만에 출시했고, Syntitan 리뉴얼과 디자인 협업 작업 공간 개발에 참여했습니다.</p>
+          <div class="cv-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Zustand</span></div>
+        </div>
+      </li>
+      <li class="cv-row">
+        <div class="cv-when">2024.08 – 2026.02</div>
+        <div class="cv-what">
+          <h3>루모스</h3>
+          <p>국가 사업비 자동화 솔루션의 사용자·어드민 프론트엔드를 전담했고, 재직 당시 100곳 이상의 기업이 사용했습니다.</p>
+          <div class="cv-tags"><span>React</span><span>TypeScript</span><span>Zustand</span></div>
+        </div>
+      </li>
+      <li class="cv-row">
+        <div class="cv-when">2023.12 – 2024.07</div>
+        <div class="cv-what">
+          <h3>이지피크</h3>
+          <p>세금 환급 서비스 SERO의 사용자 화면 전체를 개발해 출시했습니다.</p>
+          <div class="cv-tags"><span>React</span></div>
+        </div>
+      </li>
+      <li class="cv-row">
+        <div class="cv-when">2022.04 – 2023.11</div>
+        <div class="cv-what">
+          <h3>팔라</h3>
+          <p>NFT 런치패드를 30회 이상 오픈했고, 거래소 주요 페이지 리뉴얼과 웹뷰 앱 이식을 맡았습니다.</p>
+          <div class="cv-tags"><span>React</span><span>Next.js</span><span>TypeScript</span><span>MobX</span><span>Redux</span><span>React Query</span></div>
+        </div>
+      </li>
+      <li class="cv-row">
+        <div class="cv-when">2019.09 – 2022.04</div>
+        <div class="cv-what">
+          <h3>티맥스에이아이</h3>
+          <p>교육 서비스 3종의 기획과 프론트엔드, 공통 컴포넌트 core-ui 개발을 맡았습니다.</p>
+          <div class="cv-tags"><span>React</span><span>MobX</span></div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="info-grid reveal">
+      <div class="info-card">
+        <h3>기술</h3>
+        <ul>
+          <li><b>TypeScript, React, Next.js, Vite</b></li>
+          <li>HTML, CSS</li>
+          <li>Zustand, MobX, Redux, React Query</li>
+          <li>Git, Jira, Claude</li>
+          <li>Photoshop, Illustrator</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>학력 · 자격</h3>
+        <ul>
+          <li><b>경희대학교</b> 환경조경디자인학과 학사<span class="sub">2010.03 – 2016.02 · 학점 4.09 / 4.5</span></li>
+          <li><b>정보처리기사</b><span class="sub">2019.05</span></li>
+          <li>KG아이티뱅크 자바 기반 웹 개발자 양성 과정 수료<span class="sub">2019.01 – 2019.07</span></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>사이드 프로젝트 · 외주</h3>
+        <ul>
+          <li><b>Shelf</b>: macOS 클립보드 히스토리 앱 (Swift, 2026) · <a class="ul" href="https://github.com/seenew22/Shelf-releases" target="_blank" rel="noopener">GitHub ↗</a><span class="sub">기획·요구사항은 직접 정리하고, 구현은 Claude와 바이브코딩으로만 진행했습니다.</span></li>
+          <li><b>프리랜스 외주</b>: Cafe24, Imweb, 티스토리 기반 홈페이지와 쇼핑몰 커스터마이징</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CONTACT ============ -->
   <div class="contact reveal" id="contact">
     <h2>연락처</h2>
@@ -2676,7 +2348,7 @@
 
   <footer>
     김신유 · 프론트엔드 개발자<br />
-    서비스 화면은 원본 코드나 실제 데이터 없이 새로 작성한 마크업 목업이고, 디자인 협업 작업 공간은 개념을 설명하는 컨셉 목업입니다. 화면의 데이터는 모두 가상입니다.<br />최종 수정 2026.12.28
+    서비스 화면은 원본 코드나 실제 데이터 없이 새로 작성한 마크업 목업이고, 디자인 협업 작업 공간은 개념을 설명하는 컨셉 목업입니다. 화면의 데이터는 모두 가상입니다.
   </footer>
 </main>
 
@@ -3133,7 +2805,7 @@
     if (poll && !reduce) setInterval(function(){
       var panel = document.querySelector('[data-panel="lp-krw"]');
       if (!panel || !panel.classList.contains("show")) return;
-      pn++; poll.textContent = "결제 상태 확인 " + (pn % 3 + 1) + "번째 · 5초마다";
+      pn++; poll.textContent = "결제 상태 확인 중" + ".".repeat(pn % 3 + 1);
     }, 5000);
 
     /* 티켓 선택 */
@@ -3177,10 +2849,6 @@
         heroIn.style.transform = "translate3d(0," + (p * 90) + "px,0) scale(" + (1 - p * 0.14) + ")";
         heroIn.style.opacity = String(Math.max(0, 1 - p * 1.4));
       }
-      if (feat){
-        var r = feat.getBoundingClientRect(), q = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
-        feat.style.setProperty("--fs", (0.92 + q * 0.08).toFixed(4));
-      }
       par.forEach(function(el){
         var rr = el.parentNode.getBoundingClientRect();
         if (rr.bottom < 0 || rr.top > vh) return;
@@ -3192,6 +2860,27 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     update();
+  })();
+  /* 작업 목록 바: 지금 보는 작업 표시 */
+  (function(){
+    var bar = document.querySelector(".wnav-in");
+    if (!bar || !("IntersectionObserver" in window)) return;
+    var links = $all("a", bar), map = {};
+    links.forEach(function(a){ map[a.getAttribute("href").slice(1)] = a; });
+    var cur = null;
+    function setOn(id){
+      if (cur === id || !map[id]) return;
+      cur = id;
+      links.forEach(function(a){ a.classList.toggle("on", a === map[id]); a.removeAttribute("aria-current"); });
+      map[id].setAttribute("aria-current", "true");
+      var a = map[id], l = a.offsetLeft - 16, r = a.offsetLeft + a.offsetWidth + 16;
+      if (l < bar.scrollLeft) bar.scrollTo({ left: l, behavior: reduce ? "auto" : "smooth" });
+      else if (r > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left: r - bar.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    }
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) setOn(e.target.id); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(map).forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
   })();
   /* 좁은 화면: 목업을 컨테이너 폭에 맞춰 축소 (CSS zoom 미지원 브라우저는 가로 스크롤 유지) */
   (function(){
