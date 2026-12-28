@@ -1202,16 +1202,88 @@
     .mock-tag{margin-left:0;max-width:none}
     .hero h1{font-size:clamp(30px,8.4vw,40px)}
   }
+  /* ===== 2026.12.28: 첫 화면·소개·모션 ===== */
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .scroll-bar{position:fixed;left:0;top:0;right:0;height:2px;z-index:60;pointer-events:none}
+  .scroll-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5ea2ff,#a78bfa);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
+  nav{transition:background-color .4s ease,border-color .4s ease}
+  nav.on-dark{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  nav.on-dark .nav-name,nav.on-dark .nav-links a{color:#f5f5f7}
+  .hero{position:relative;margin-top:-53px;min-height:100svh;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#07080c;color:#f5f5f7;overflow:hidden}
+  .hero-glow{position:absolute;inset:-20%;background:radial-gradient(40% 35% at 30% 40%,rgba(64,120,255,.28),transparent 70%),radial-gradient(35% 30% at 72% 62%,rgba(167,139,250,.22),transparent 70%);filter:blur(20px);animation:glow 16s ease-in-out infinite alternate}
+  @keyframes glow{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(4%,3%,0) scale(1.08)}}
+  .hero-in{position:relative;padding:0 20px;will-change:transform,opacity}
+  .hero-role{margin:0 0 6px;font-size:clamp(13px,1.6vw,16px);font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#9aa4b8;opacity:0;animation:fadeUp 1s .15s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-word{margin:0;line-height:.95;font-weight:800;letter-spacing:-.055em;font-size:clamp(84px,19vw,232px)}
+  .hero-letters{display:inline-flex}
+  .hero-letters .ch{display:inline-block;background:linear-gradient(180deg,#ffffff 30%,#8ea3c9);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(.45em) rotate(4deg);filter:blur(12px);animation:chIn 1.1s cubic-bezier(.2,.75,.15,1) forwards;animation-delay:calc(.3s + var(--i) * .07s)}
+  @keyframes chIn{to{opacity:1;transform:none;filter:none}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero-name{margin:22px 0 0;font-size:clamp(17px,2.2vw,22px);font-weight:700;color:#e8ecf4;opacity:0;animation:fadeUp 1s .95s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-name span{margin-left:12px;font-weight:500;color:#8d96a8}
+  .hero-foot{position:absolute;left:0;right:0;bottom:0;max-width:1120px;margin:0 auto;padding:0 22px 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:14px;color:#8d96a8;opacity:0;animation:fadeUp 1s 1.2s ease forwards}
+  .hero-links{display:flex;flex-wrap:wrap;gap:6px 22px;text-align:left}
+  .hero-links a{color:#c9d0dc;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s ease,color .2s}
+  .hero-links a:hover{color:#fff;background-size:100% 1px}
+  .hero-years{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .scroll-cue{position:absolute;bottom:84px;left:50%;width:22px;height:36px;margin-left:-11px;border:1.5px solid rgba(255,255,255,.35);border-radius:12px;opacity:0;animation:fadeUp 1s 1.4s ease forwards}
+  .scroll-cue span{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+  @keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+  @media (max-width:620px){
+    .hero-foot{flex-direction:column;align-items:flex-start;padding-bottom:24px}
+    .scroll-cue{bottom:120px}
+  }
+
+  .about{padding-top:96px}
+  .about-grid{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .about-photo{margin:0;border-radius:28px;overflow:hidden;aspect-ratio:400/514;background:#eef1f6;box-shadow:var(--shadow-lg)}
+  .about-photo-in{height:112%;margin-top:-6%;will-change:transform}
+  .about-photo img{display:block;width:100%;height:100%;object-fit:cover}
+  .about-text h2{margin:0 0 18px;font-size:clamp(29px,4.6vw,45px);font-weight:800;letter-spacing:-.03em}
+  .about-text p{margin:0 0 14px;font-size:17px;color:var(--sub);line-height:1.78;word-break:keep-all;max-width:640px}
+  .about-text .about-last{margin-top:22px;color:var(--ink);font-weight:600}
+  .domains{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .domains li{font-size:13.5px;font-weight:600;color:var(--sub);border:1px solid var(--line);background:var(--bg-elev);border-radius:980px;padding:7px 14px}
+  .about .stats{margin-top:clamp(48px,7vw,80px)}
+  @media (max-width:760px){
+    .about{padding-top:64px}
+    .about-grid{grid-template-columns:1fr}
+    .about-photo{max-width:260px}
+  }
+
+  /* 등장 모션 */
+  .reveal{opacity:0;transform:translateY(64px) scale(.985);filter:blur(6px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
+  .reveal.in{opacity:1;transform:none;filter:none}
+  [data-stagger]>*{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--si,0) * 90ms)}
+  [data-stagger].in>*{opacity:1;transform:none}
+  .project .mock{transform:perspective(1400px) rotateX(9deg) translateY(28px) scale(.97);transform-origin:50% 0;transition:transform 1.3s cubic-bezier(.2,.7,.2,1) .15s}
+  .project.in .mock{transform:none}
+  .featured{scale:var(--fs,1);transform-origin:50% 0}
+  .cap-row,.tl-row{transition:background-color .3s}
+  .contact{text-align:left}
+  .contact h2{margin:0}
+  .contact p{margin:12px 0 0}
+  .contact-list{margin:28px 0 0;display:grid;gap:14px}
+  .contact-list div{display:grid;grid-template-columns:90px 1fr;align-items:baseline;gap:12px}
+  .contact-list dt{font-size:13px;font-weight:700;color:var(--faint);letter-spacing:.04em}
+  .contact-list dd{margin:0;font-size:clamp(19px,2.6vw,26px);font-weight:700;letter-spacing:-.02em}
+  a.ul{color:var(--ink);background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:background-size .4s cubic-bezier(.2,.7,.2,1),color .2s}
+  a.ul:hover{color:var(--accent);background-size:100% 2px}
+  @media (prefers-reduced-motion: reduce){
+    .reveal,[data-stagger]>*,.project .mock{opacity:1!important;transform:none!important;filter:none!important}
+    .hero-letters .ch,.hero-role,.hero-name,.hero-foot,.scroll-cue{opacity:1!important;transform:none!important;filter:none!important}
+  }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<nav aria-label="주요 메뉴">
+<div class="scroll-bar" aria-hidden="true"><i></i></div>
+<nav aria-label="주요 메뉴" class="on-dark">
   <div class="nav-in">
     <span class="nav-name">김신유</span>
     <div class="nav-links">
-      <a href="#summary">역량</a>
+      <a href="#about">소개</a>
       <a href="#packages">대표 작업</a>
       <a href="#projects">프로젝트</a>
       <a href="#career">경력</a>
@@ -1220,28 +1292,47 @@
   </div>
 </nav>
 
-<header class="hero wrap">
-  <div class="photo rise"><img src="photo.jpg" width="320" height="320" alt="김신유 증명사진" /></div>
-  <p class="who rise d1">Frontend Engineer · 경력 7년+</p>
-  <h1 class="rise d2">안녕하세요,<br />프론트엔드 개발자 <span class="dim">김신유</span>입니다.</h1>
-  <p class="lead rise d3">
-    큐빅에서는 AI 데이터 B2B 솔루션 LLM Capsule과 Syntitan의 프론트엔드를 React와 TypeScript로 개발하고,
-    디자이너와 함께 쓰는 <strong>디자인 협업 작업 공간</strong>을 팀과 함께 만들었습니다.
-    그전에는 국가 사업비 자동화 솔루션, NFT 거래소와 런치패드, 세금 환급 서비스, 교육 플랫폼을 만들었습니다.
-  </p>
-  <div class="hero-cta rise d4">
-    <a class="btn btn-fill" href="mailto:ksy974@naver.com">ksy974@naver.com</a>
-    <a class="btn btn-ghost" href="#projects">프로젝트 보기</a>
+<header class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-in" data-hero>
+    <p class="hero-role">Frontend Engineer</p>
+    <h1 class="hero-word"><span class="sr">김신유, 프론트엔드 개발자</span><span class="hero-letters" aria-hidden="true"><span class="ch" style="--i:0">s</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">e</span><span class="ch" style="--i:3">n</span><span class="ch" style="--i:4">e</span><span class="ch" style="--i:5">w</span></span></h1>
+    <p class="hero-name">김신유<span>경력 7년+</span></p>
   </div>
-  <div class="stats rise d5" role="list" aria-label="주요 수치">
+  <div class="hero-foot">
+    <div class="hero-links">
+      <a href="mailto:ksy974@naver.com">ksy974@naver.com</a>
+      <a href="https://github.com/seenew22" target="_blank" rel="noopener">github.com/seenew22</a>
+    </div>
+    <span class="hero-years">2019 — 2026</span>
+  </div>
+  <a class="scroll-cue" href="#about" aria-label="소개로 이동"><span></span></a>
+</header>
+
+<main class="wrap" id="main">
+
+  <section id="about" aria-labelledby="about-title" class="about">
+    <div class="about-grid">
+      <figure class="about-photo reveal">
+        <div class="about-photo-in" data-parallax><img src="photo.jpg" width="400" height="514" alt="김신유" loading="lazy" /></div>
+      </figure>
+      <div class="about-text reveal">
+        <h2 id="about-title">소개</h2>
+        <p>환경조경디자인학과를 졸업하고, ‘하고 싶은 일을 하자’는 생각으로 재미있던 웹 퍼블리싱 외주에서 개발을 시작했습니다. 이후 자바 기반 웹 개발자 교육을 수료했고, React 기반 프론트엔드 개발자로 일해 왔습니다.</p>
+        <p>7년간 교육, Web3, 세무, 정부 사업비, AI 데이터 솔루션 도메인에서 사용자 화면과 어드민을 함께 만들었습니다. 기획, 디자인, 백엔드 등 여러 직무와 소통하며 제품을 고도화하는 업무 방식을 즐기며, 최근에는 LLM 기반 AI 솔루션 회사에서 프론트엔드를 개발했습니다.</p>
+        <p class="about-last">AI로 구현이 빨라질수록, 무엇을 만들지 함께 정하는 프론트엔드 개발자가 되고자 꾸준히 노력하고 있습니다.</p>
+        <ul class="domains" aria-label="일한 도메인" data-stagger>
+          <li>AI 데이터 솔루션</li><li>국가 사업비 자동화</li><li>NFT 마켓플레이스</li><li>NFT 민팅</li><li>교육 플랫폼</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stats" role="list" aria-label="주요 수치" data-stagger>
     <div class="stat" role="listitem"><b><span class="count" data-to="7">7</span>년+</b><span>프론트엔드 경력</span></div>
     <div class="stat" role="listitem"><b><span class="count" data-to="30">30</span>회+</b><span>팔라 NFT 런치패드 오픈<br />회차당 수천만~수억 원 규모</span></div>
     <div class="stat" role="listitem"><b><span class="count" data-to="100">100</span>곳+</b><span>루모스 사용 기업 (재직 당시)<br />누적 500곳 이상</span></div>
     <div class="stat" role="listitem"><b>약 <span class="count" data-to="2">2</span>개월</b><span>LLM Capsule 출시까지<br />프론트엔드 전담</span></div>
   </div>
-</header>
-
-<main class="wrap" id="main">
+  </section>
 
   <section id="summary" aria-labelledby="summary-title" style="padding-top:34px">
     <div class="summary reveal">
@@ -2468,19 +2559,16 @@
   <!-- ============ CONTACT ============ -->
   <div class="contact reveal" id="contact">
     <h2>연락처</h2>
-    <p>
-      AI로 구현이 빨라질수록, 무엇을 만들지 함께 정하는 프론트엔드 개발자가 되고자 꾸준히 노력하고 있습니다.
-      채용이나 협업 관련 연락은 메일로 부탁드립니다.
-    </p>
-    <div class="hero-cta">
-      <a class="btn btn-fill" href="mailto:ksy974@naver.com">ksy974@naver.com</a>
-      <a class="btn btn-ghost" href="https://github.com/seenew22" target="_blank" rel="noopener">GitHub · seenew22</a>
-    </div>
+    <p>채용이나 협업 관련 연락은 메일로 부탁드립니다.</p>
+    <dl class="contact-list">
+      <div><dt>Email</dt><dd><a class="ul" href="mailto:ksy974@naver.com">ksy974@naver.com</a></dd></div>
+      <div><dt>GitHub</dt><dd><a class="ul" href="https://github.com/seenew22" target="_blank" rel="noopener">github.com/seenew22</a></dd></div>
+    </dl>
   </div>
 
   <footer>
     김신유 · 프론트엔드 개발자<br />
-    서비스 화면은 원본 코드나 실제 데이터 없이 새로 작성한 마크업 목업이고, 디자인 협업 작업 공간은 개념을 설명하는 컨셉 목업입니다. 화면의 데이터는 모두 가상입니다.<br />최종 수정 2026.12.22
+    서비스 화면은 원본 코드나 실제 데이터 없이 새로 작성한 마크업 목업이고, 디자인 협업 작업 공간은 개념을 설명하는 컨셉 목업입니다. 화면의 데이터는 모두 가상입니다.<br />최종 수정 2026.12.28
   </footer>
 </main>
 
@@ -2961,7 +3049,42 @@
   }
 
   /* 스크롤 등장 + 보일 때 재생 */
-  var reveals = $all(".reveal"), heroCounts = $all(".hero .count");
+  var reveals = $all(".reveal, [data-stagger]"), heroCounts = [];
+  $all("[data-stagger]").forEach(function(g){ Array.prototype.forEach.call(g.children, function(c, i){ c.style.setProperty("--si", i); }); });
+
+  /* 스크롤 연동: 진행 막대, 첫 화면 축소, 메뉴 색, 대표 작업 카드 확대, 사진 패럴랙스 */
+  (function(){
+    var nav = document.querySelector("nav"), hero = document.querySelector(".hero"), heroIn = document.querySelector("[data-hero]");
+    var bar = document.querySelector(".scroll-bar"), feat = document.querySelector(".featured"), par = $all("[data-parallax]");
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset, vh = window.innerHeight, docH = document.documentElement.scrollHeight - vh;
+      if (bar) bar.style.setProperty("--sp", docH > 0 ? Math.min(1, y / docH) : 0);
+      var hh = hero ? hero.offsetHeight : 0;
+      if (nav) nav.classList.toggle("on-dark", y < hh - 60);
+      if (reduce) return;
+      if (heroIn && hh){
+        var p = Math.min(1, Math.max(0, y / hh));
+        heroIn.style.transform = "translate3d(0," + (p * 90) + "px,0) scale(" + (1 - p * 0.14) + ")";
+        heroIn.style.opacity = String(Math.max(0, 1 - p * 1.4));
+      }
+      if (feat){
+        var r = feat.getBoundingClientRect(), q = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+        feat.style.setProperty("--fs", (0.92 + q * 0.08).toFixed(4));
+      }
+      par.forEach(function(el){
+        var rr = el.parentNode.getBoundingClientRect();
+        if (rr.bottom < 0 || rr.top > vh) return;
+        var c = (rr.top + rr.height / 2 - vh / 2) / vh;
+        el.style.transform = "translate3d(0," + (c * -36).toFixed(1) + "px,0)";
+      });
+    }
+    function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  })();
   /* 좁은 화면: 목업을 컨테이너 폭에 맞춰 축소 (CSS zoom 미지원 브라우저는 가로 스크롤 유지) */
   (function(){
     if (!(window.CSS && CSS.supports && CSS.supports("zoom", "0.5"))) return;
@@ -3008,13 +3131,13 @@
     entries.forEach(function(en){
       if (!en.isIntersecting) return;
       en.target.classList.add("in");
+      $all(".count", en.target).forEach(function(c){ if (!c.closest(".mock")) countUp(c); });
       $all(".mock-panel.show", en.target).forEach(play);
       if (en.target.classList.contains("mock-panel")) play(en.target);
       io.unobserve(en.target);
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
   reveals.forEach(function(el){ io.observe(el); });
-  setTimeout(function(){ heroCounts.forEach(countUp); }, 700);
 })();
 </script>
 </body>
