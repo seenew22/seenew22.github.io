@@ -1171,13 +1171,13 @@
   .wc-desc{margin-top:8px;font-size:14px;color:var(--sub);line-height:1.6;word-break:keep-all}
   .wc-tags{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:5px}
   .wc-tags span,.cv-tags span{font-size:11.5px;font-weight:600;color:var(--sub);background:var(--bg);border-radius:980px;padding:3px 9px}
-  .wc-go{margin-top:14px;font-size:13px;font-weight:700;color:var(--accent);opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease}
-  .wc-go i{font-style:normal;display:inline-block;transition:transform .3s ease}
+  .wc-tags{padding-right:30px}
+  .wc-go{position:absolute;right:20px;bottom:19px;font-size:17px;font-weight:700;line-height:1;color:var(--accent);opacity:0;transform:translateX(-6px);transition:opacity .3s ease,transform .3s ease}
+  .wc-go i{font-style:normal}
   @media (hover:hover){
     .work-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
     .work-card:hover::after{border-color:var(--accent)}
     .work-card:hover .wc-go{opacity:1;transform:none}
-    .work-card:hover .wc-go i{transform:translateX(4px)}
   }
   @media (hover:none){ .wc-go{display:none} }
   .work-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -1388,56 +1388,56 @@
         <span class="wc-title">디자인 협업 작업 공간</span>
         <span class="wc-desc">디자이너와 FE가 같은 화면에서 일하는 사내 작업 공간</span>
         <span class="wc-tags"><span>팀 작업</span><span>컨셉 목업</span></span>
-        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+        <span class="wc-go" aria-hidden="true"><i>→</i></span>
       </a></li>
       <li><a class="work-card" href="#llmcapsule">
         <span class="wc-top"><span class="wc-no">02</span><span class="wc-meta">큐빅 · 2026</span></span>
         <span class="wc-title">LLM Capsule</span>
         <span class="wc-desc">문서 비식별화 솔루션. 프론트엔드 단독으로 약 2개월 만에 출시</span>
         <span class="wc-tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Zustand</span></span>
-        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+        <span class="wc-go" aria-hidden="true"><i>→</i></span>
       </a></li>
       <li><a class="work-card" href="#syntitan">
         <span class="wc-top"><span class="wc-no">03</span><span class="wc-meta">큐빅 · 2026</span></span>
         <span class="wc-title">Syntitan 리뉴얼</span>
         <span class="wc-desc">AI-Ready 데이터 플랫폼. 데이터 레디와 모델 레디 화면 담당</span>
         <span class="wc-tags"><span>React</span><span>TypeScript</span><span>Zustand</span></span>
-        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+        <span class="wc-go" aria-hidden="true"><i>→</i></span>
       </a></li>
       <li><a class="work-card" href="#lumos">
         <span class="wc-top"><span class="wc-no">04</span><span class="wc-meta">루모스 · 2024–2026</span></span>
         <span class="wc-title">국가 사업비 자동화 솔루션</span>
         <span class="wc-desc">사용자·어드민 프론트엔드 전담. 재직 당시 100곳 이상 사용</span>
         <span class="wc-tags"><span>React</span><span>TypeScript</span><span>Zustand</span></span>
-        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+        <span class="wc-go" aria-hidden="true"><i>→</i></span>
       </a></li>
       <li><a class="work-card" href="#launchpad">
         <span class="wc-top"><span class="wc-no">05</span><span class="wc-meta">팔라 · 2022</span></span>
         <span class="wc-title">Pala NFT 런치패드</span>
         <span class="wc-desc">지갑 연결, 원화 결제, 라운드 판정. 30회 이상 오픈</span>
         <span class="wc-tags"><span>React</span><span>TypeScript</span><span>MobX</span><span>React Query</span></span>
-        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+        <span class="wc-go" aria-hidden="true"><i>→</i></span>
       </a></li>
       <li><a class="work-card" href="#exchange">
         <span class="wc-top"><span class="wc-no">06</span><span class="wc-meta">팔라 · 2022–2023</span></span>
         <span class="wc-title">Pala NFT 거래소 · 베네핏 앱</span>
         <span class="wc-desc">주요 페이지 리뉴얼, 배너·팝업 어드민, 앱 이식</span>
         <span class="wc-tags"><span>Next.js</span><span>TypeScript</span><span>Redux</span><span>React Query</span></span>
-        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+        <span class="wc-go" aria-hidden="true"><i>→</i></span>
       </a></li>
       <li><a class="work-card" href="#sero">
         <span class="wc-top"><span class="wc-no">07</span><span class="wc-meta">이지피크 · 2023–2024</span></span>
         <span class="wc-title">SERO 세금 환급 서비스</span>
         <span class="wc-desc">랜딩부터 환급 신청까지 사용자 화면 개발과 출시</span>
         <span class="wc-tags"><span>React</span></span>
-        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+        <span class="wc-go" aria-hidden="true"><i>→</i></span>
       </a></li>
       <li><a class="work-card" href="#edtech">
         <span class="wc-top"><span class="wc-no">08</span><span class="wc-meta">티맥스에이아이 · 2019–2022</span></span>
         <span class="wc-title">교육 서비스 3종</span>
-        <span class="wc-desc">알투플러스, 수학열매, WaplStudy와 공통 컴포넌트 core-ui</span>
+        <span class="wc-desc">알투플러스, 수학열매, WaplStudy와 공통 컴포넌트 core‑ui</span>
         <span class="wc-tags"><span>React</span><span>MobX</span></span>
-        <span class="wc-go" aria-hidden="true">자세히 <i>→</i></span>
+        <span class="wc-go" aria-hidden="true"><i>→</i></span>
       </a></li>
     </ol>
   </section>
