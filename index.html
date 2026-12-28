@@ -12,11 +12,11 @@
 <meta property="og:description" content="프론트엔드 개발자 김신유(경력 7년+)의 포트폴리오입니다." />
 <meta property="og:locale" content="ko_KR" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-<script>(function(){var q=new URLSearchParams(location.search).get("theme"),m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");function s(){document.documentElement.setAttribute("data-theme",q==="dark"||q==="light"?q:(m&&m.matches?"dark":"light"))}s();if(m&&m.addEventListener)m.addEventListener("change",s)})();</script>
+<script>(function(){var q=new URLSearchParams(location.search).get("theme"),m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");function s(){document.documentElement.setAttribute("data-theme",q==="dark"||q==="light"?q:(m&&m.matches?"dark":"light"))}s();if(m&&m.addEventListener)m.addEventListener("change",s);else if(m&&m.addListener)m.addListener(s)})();</script>
 <style>
   :root{
     --bg:#f5f5f7; --bg-elev:#ffffff; --bg-soft:#fbfbfd;
-    --ink:#1d1d1f; --sub:#6e6e73; --faint:#86868b;
+    --ink:#1d1d1f; --sub:#6e6e73; --faint:#737378;
     --line:rgba(0,0,0,.08);
     --accent:#0066cc;
     --nav:rgba(251,251,253,.72);
@@ -1306,7 +1306,7 @@
   .cap-row .ev b{margin-right:6px}
   .mock.is-fitted .mock-scroll{overflow-x:hidden}
   .mock-fit-note{display:none;margin:0;padding:8px 14px;font-size:12px;line-height:1.5;color:#6e6e73;border-top:1px solid rgba(0,0,0,.07);background:#f7f7f9;word-break:keep-all}
-  .mock.is-fitted .mock-fit-note{display:block}
+  .mock.is-scroll .mock-fit-note{display:block}
   .pl{min-width:760px}
   @media (max-width:620px){
     .nav-in{gap:12px}
@@ -1415,12 +1415,26 @@
   .proj-body.solo{grid-template-columns:1fr}
   @media (min-width:1101px){ .project{padding:36px 40px} }
   @media (max-width:1100px){ .proj-body{grid-template-columns:1fr} }
-  [data-hot].pulse{animation:hotPulse 1.8s ease-out infinite}
-  .lu-tbl tr[data-hot].pulse{animation:none}
-  .lu-tbl tr[data-hot].pulse td:first-child .chip{animation:hotPulse 1.8s ease-out infinite}
-  @keyframes hotPulse{0%{box-shadow:0 0 0 0 rgba(0,113,227,.55)}70%{box-shadow:0 0 0 10px rgba(0,113,227,0)}100%{box-shadow:0 0 0 0 rgba(0,113,227,0)}}
+  .pulse{animation:hotPulse 1.6s ease-in-out 6 both;animation-play-state:paused}
+  .hot-live .pulse{animation-play-state:running}
+  .lu-tbl tr.pulse{animation:none}
+  .lu-tbl tr.pulse td:first-child .chip{animation:hotPulse 1.6s ease-in-out 6 both;animation-play-state:paused}
+  .hot-live .lu-tbl tr.pulse td:first-child .chip{animation-play-state:running}
+  .lc2-tabs .pulse{animation-name:hotPulseIn}
+  @keyframes hotPulse{0%,100%{box-shadow:0 0 0 2px rgba(0,113,227,.9),0 0 0 0 rgba(0,113,227,.4)}50%{box-shadow:0 0 0 2px rgba(0,113,227,.9),0 0 14px 6px rgba(0,113,227,.35)}}
+  @keyframes hotPulseIn{0%,100%{box-shadow:inset 0 0 0 2px rgba(0,113,227,.9)}50%{box-shadow:inset 0 0 0 2px rgba(0,113,227,.9),inset 0 0 10px 2px rgba(0,113,227,.3)}}
   @media (prefers-reduced-motion: reduce){
-    [data-hot].pulse,.lu-tbl tr[data-hot].pulse td:first-child .chip{box-shadow:0 0 0 3px rgba(0,113,227,.45)!important}
+    .pulse:not(tr),.lu-tbl tr.pulse td:first-child .chip{box-shadow:0 0 0 2px rgba(0,113,227,.9)!important}
+  }
+  [data-theme="dark"] .mock{border-color:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.7)}
+  .mock.is-scroll .mock-scroll{overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  @media (min-width:1101px){
+    .proj-body:not(.solo){grid-template-columns:1fr;gap:30px}
+    .proj-body>div:has(> .did){display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-areas:"spec did" "stack did";gap:14px 40px;align-items:start}
+    .proj-body>div:has(> .did)>.spec{grid-area:spec;margin:0}
+    .proj-body>div:has(> .did)>.did{grid-area:did;grid-template-columns:1fr 1fr;align-items:start}
+    .proj-body>div:has(> .did)>.stack{grid-area:stack;margin:0}
+    .proj-body>div:has(> .did)>.did li:not([data-hl]){border-top:1px solid var(--line)}
   }
 </style>
 </head>
@@ -1522,7 +1536,7 @@
                           </div>
                           <div class="lc2-after">
                             <div class="lc2-cite">인용 소스 <span class="c">용역계약서_2025_최종.pdf<em>프로젝트</em></span><span class="c">협력사 연락처 양식.xlsx<em>워크스페이스</em></span></div>
-                            <div class="lc2-fb"><span aria-hidden="true">👍</span><span aria-hidden="true">👎</span><span aria-hidden="true">⧉</span><button type="button" data-lc-mode="toggle" data-hot="2">복원 보기</button></div>
+                            <div class="lc2-fb"><span aria-hidden="true">👍</span><span aria-hidden="true">👎</span><span aria-hidden="true">⧉</span><button type="button" data-lc-mode="toggle">복원 보기</button></div>
                           </div>
                         </div>
                       </div>
@@ -1542,7 +1556,7 @@
                     <div class="hd">비교보기</div>
                     <div class="lc2-seg" role="group" aria-label="비식별 데이터와 복원 데이터 전환">
                       <button type="button" data-lc-mode="mask" aria-pressed="true">비식별 데이터</button>
-                      <button type="button" data-lc-mode="rest" aria-pressed="false">복원 데이터</button>
+                      <button type="button" data-lc-mode="rest" aria-pressed="false" data-hot="2">복원 데이터</button>
                     </div>
                     <div class="lc2-card">
                       <div class="lc2-ct"><span class="on">소스</span><span>스레드 기록</span></div>
@@ -1756,9 +1770,9 @@
                             <table class="lu-tbl">
                               <thead><tr><th>비목명</th><th>현금 협약 한도</th><th>현금 사용 금액</th><th>현금 남은 금액</th></tr></thead>
                               <tbody>
-                                <tr class="grp open" data-grp="lp" tabindex="0" data-hot="1"><td><span class="lm-chip chip">인건비</span></td><td>180,000,000</td><td>72,000,000</td><td class="rest">108,000,000</td></tr>
-                                <tr class="ch show" data-of="lp"><td><span class="lm-chip s">기존인력</span></td><td>120,000,000</td><td>48,000,000</td><td class="rest">72,000,000</td></tr>
-                                <tr class="ch show" data-of="lp"><td><span class="lm-chip s">신규인력</span></td><td>60,000,000</td><td>24,000,000</td><td class="rest">36,000,000</td></tr>
+                                <tr class="grp" data-grp="lp" tabindex="0" data-hot="1"><td><span class="lm-chip chip">인건비</span></td><td>180,000,000</td><td>72,000,000</td><td class="rest">108,000,000</td></tr>
+                                <tr class="ch" data-of="lp"><td><span class="lm-chip s">기존인력</span></td><td>120,000,000</td><td>48,000,000</td><td class="rest">72,000,000</td></tr>
+                                <tr class="ch" data-of="lp"><td><span class="lm-chip s">신규인력</span></td><td>60,000,000</td><td>24,000,000</td><td class="rest">36,000,000</td></tr>
                                 <tr><td><span class="lm-chip">연구재료비</span></td><td>40,000,000<span class="lm-split">협약 32,000,000 + 계속비 8,000,000</span></td><td>15,350,000<span class="lm-split">사용 12,350,000 + 계속비 3,000,000</span></td><td class="rest">24,650,000</td></tr>
                                 <tr><td><span class="lm-chip">연구활동비</span></td><td>30,000,000</td><td>8,920,000</td><td class="rest">21,080,000</td></tr>
                                 <tr><td><span class="lm-chip w">연구수당</span><i class="lm-q" title="이월 시 비목 변경 불가">?</i></td><td>18,000,000</td><td>0</td><td class="rest">18,000,000</td></tr>
@@ -2442,7 +2456,7 @@
         li.classList.add("on");
         li.setAttribute("aria-pressed", "true");
         $all('.hl[data-hl="' + key + '"]', proj).forEach(function(el){ el.classList.add("on"); });
-        if (window.matchMedia("(max-width:980px)").matches){
+        if (window.matchMedia("(max-width:1100px)").matches || proj.querySelector(".proj-body:not(.solo)")){
           var mk = proj.querySelector(".mock");
           if (mk) mk.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
         }
@@ -2899,21 +2913,37 @@
     }).observe(work);
   })();
 
-  /* 목업 안 눌러 볼 곳: 아직 안 누른 곳 중 화면에 보이는 첫 곳만 빛나게 */
+  /* 목업 안 눌러 볼 곳: 아직 안 누른 곳 중 보이는 첫 곳 하나만 빛나게. 다음 곳이 다른 탭에 있으면 그 탭을 빛나게 */
   (function(){
     var mocks = $all(".mock").filter(function(m){ return m.querySelector("[data-hot]"); });
+    function usable(h){ return !h.dataset.hotDone && !h.disabled && !h.closest(".lock") && !h.closest("[hidden]"); }
     function refresh(){
+      $all(".pulse").forEach(function(x){ x.classList.remove("pulse"); });
       mocks.forEach(function(m){
-        var hots = $all("[data-hot]", m).sort(function(a, b){ return a.dataset.hot - b.dataset.hot; }), cur = null;
-        hots.forEach(function(h){ h.classList.remove("pulse"); if (!cur && !h.dataset.hotDone && h.getClientRects().length) cur = h; });
-        if (cur) cur.classList.add("pulse");
+        var hots = $all("[data-hot]", m).filter(usable).sort(function(a, b){ return a.dataset.hot - b.dataset.hot; });
+        if (!hots.length) return;
+        var cur = hots[0];
+        if (cur.getClientRects().length){ cur.classList.add("pulse"); return; }
+        var panel = cur.closest(".mock-panel[data-panel]"), proj = m.closest(".project");
+        if (!panel || !proj) return;
+        var k = panel.dataset.panel.split("-"), tab = proj.querySelector('[data-tab="' + k[0] + '"][data-target="' + k.slice(1).join("-") + '"]');
+        if (tab && tab.getClientRects().length) tab.classList.add("pulse");
       });
     }
+    function mark(e){
+      var h = e.target.closest && e.target.closest("[data-hot]");
+      if (h) h.dataset.hotDone = "1";
+      setTimeout(refresh, 120);
+    }
     mocks.forEach(function(m){
-      $all("[data-hot]", m).forEach(function(h){ h.addEventListener("click", function(){ h.dataset.hotDone = "1"; }, true); });
-      m.addEventListener("click", function(){ setTimeout(refresh, 80); });
+      m.addEventListener("click", mark, true);
+      m.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") mark(e); }, true);
     });
-    $all("[data-tab], .did li[data-hl]").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(refresh, 80); }); });
+    $all("[data-tab], .did li[data-hl]").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(refresh, 120); }); });
+    if ("IntersectionObserver" in window){
+      var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var p = e.target.closest(".project") || e.target; p.classList.toggle("hot-live", e.isIntersecting); }); }, { threshold: 0.3 });
+      mocks.forEach(function(m){ vio.observe(m); });
+    } else mocks.forEach(function(m){ (m.closest(".project") || m).classList.add("hot-live"); });
     refresh();
   })();
   /* 좁은 화면: 목업을 컨테이너 폭에 맞춰 축소 (CSS zoom 미지원 브라우저는 가로 스크롤 유지) */
@@ -2925,7 +2955,7 @@
       if (m && !m.querySelector(".mock-fit-note")){
         var n = document.createElement("p");
         n.className = "mock-fit-note";
-        n.textContent = "화면이 작게 보이면 두 손가락으로 확대하거나 휴대폰을 가로로 돌려 보세요.";
+        n.textContent = "옆으로 밀어서 나머지 화면을 볼 수 있어요. 휴대폰을 가로로 돌리면 더 넓게 보입니다.";
         m.appendChild(n);
       }
     });
@@ -2934,12 +2964,15 @@
       if (!root || !w || (!force && sc._fw === w)) return;
       sc._fw = w;
       root.style.zoom = "";
-      var full = sc.scrollWidth, z = Math.min(1, w / full);
-      if (z < 1){
+      var full = sc.scrollWidth, desk = window.matchMedia("(min-width:1101px)").matches, phone = window.matchMedia("(max-width:620px)").matches;
+      var z = Math.min(desk ? 1.15 : 1, w / full);
+      if (phone) z = Math.max(z, .5);
+      if (z !== 1){
         root.style.zoom = z;
-        if (sc.scrollWidth > w + 1) root.style.zoom = z * w / sc.scrollWidth;
+        if (z < 1 && !phone && sc.scrollWidth > w + 1) root.style.zoom = z * w / sc.scrollWidth;
       }
-      var m = sc.closest(".mock"); if (m) m.classList.toggle("is-fitted", z < 1);
+      var m = sc.closest(".mock");
+      if (m){ var scroll = phone && sc.scrollWidth > w + 1; m.classList.toggle("is-fitted", z < 1 && !scroll); m.classList.toggle("is-scroll", scroll); }
     }
     function fitAll(){ scs.forEach(function(sc){ fit(sc, true); }); }
     if ("ResizeObserver" in window){
@@ -2971,17 +3004,6 @@
   reveals.forEach(function(el){ io.observe(el); });
 })();
 </script>
-<script id="audit-js">(function(){if(!/[?&]audit=1/.test(location.search))return;
-function rgba(c){var m=c.match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat);return [p[0],p[1],p[2],p.length>3?p[3]:1];}
-function lum(c){var a=c.slice(0,3).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2];}
-function over(t,b){var a=t[3];return [t[0]*a+b[0]*(1-a),t[1]*a+b[1]*(1-a),t[2]*a+b[2]*(1-a),1];}
-function bgOf(el){var layers=[],grad=false;for(var e=el;e&&e.nodeType===1;e=e.parentElement){var cs=getComputedStyle(e);if(cs.backgroundImage&&cs.backgroundImage!=="none")grad=true;var c=rgba(cs.backgroundColor);if(c&&c[3]>0){layers.push(c);if(c[3]>=1)break;}}
-var root=rgba(getComputedStyle(document.body).backgroundColor)||[255,255,255,1];var b=layers.length&&layers[layers.length-1][3]>=1?layers.pop():root;for(var i=layers.length-1;i>=0;i--)b=over(layers[i],b);return {c:b,grad:grad};}
-function run(){document.querySelectorAll(".reveal").forEach(function(x){x.classList.add("in")});var out=[],seen=0;
-document.querySelectorAll("body *").forEach(function(el){if(el.closest("#audit-out,script,style,svg"))return;var own=Array.prototype.some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1});if(!own||!el.getClientRects().length)return;var cs=getComputedStyle(el);if(cs.visibility==="hidden"||+cs.opacity===0)return;seen++;
-var fg=rgba(cs.color);var bg=bgOf(el);if(!fg)return;var f=over(fg,bg.c);var L1=lum(f),L2=lum(bg.c);var r=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);var big=parseFloat(cs.fontSize)>=18.6||(parseFloat(cs.fontSize)>=14&&+cs.fontWeight>=700);
-if(r<(big?3:4.5)&&!bg.grad){var t=Array.prototype.filter.call(el.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent.trim()}).join(" ").slice(0,40);var sec=el.closest("article,section");out.push((sec&&sec.id||"-")+" | "+r.toFixed(2)+" | "+(el.closest(".mock,.phone")?"M":"P")+" | "+t);}});
-var pre=document.createElement("pre");pre.id="audit-out";pre.textContent="AUDIT "+document.documentElement.dataset.theme+" seen="+seen+" fail="+out.length+"\n"+out.join("\n")+"\nAUDIT-END";document.body.appendChild(pre);}
-setTimeout(run,2500);})();</script>
+
 </body>
 </html>
